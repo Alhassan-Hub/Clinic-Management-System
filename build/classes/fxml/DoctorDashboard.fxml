@@ -1,0 +1,585 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cms.controllers.DoctorDashboardController"
+            stylesheets="@../CSS/DoctorDashboard.css"
+            fx:id="mainContainer"
+            prefWidth="1400" prefHeight="800">
+
+    <!-- ===== MODERN TOP NAVIGATION ===== -->
+    <top>
+        <HBox styleClass="doctor-top-bar" prefHeight="70">
+            <padding><Insets top="15" right="30" bottom="15" left="30"/></padding>
+
+            <Button fx:id="btnSidebarToggle" text="≡" styleClass="hamburger-btn" onAction="#toggleSidebar"/>
+
+            <HBox alignment="CENTER_LEFT" spacing="25" HBox.hgrow="ALWAYS">
+                <Label text="🏥 MediCare" styleClass="doctor-brand"/>
+                <Label text="Doctor Portal" styleClass="doctor-subtitle"/>
+
+                <TextField fx:id="txtSearch" promptText="🔍 Search patients, appointments..."
+                          styleClass="doctor-search-field" HBox.hgrow="ALWAYS"/>
+            </HBox>
+
+            <HBox spacing="15" alignment="CENTER_RIGHT">
+                <StackPane>
+                    <Button fx:id="btnNotifications" text="🔔" styleClass="doctor-notification-btn"
+                            onAction="#showNotificationsPopup"/>
+                    <Label fx:id="lblNotificationBadge" text="0" styleClass="notification-badge"
+                           visible="false" StackPane.alignment="TOP_RIGHT"/>
+                </StackPane>
+
+                <Button fx:id="btnThemeToggle" text="🔵" styleClass="theme-toggle-btn" onAction="#toggleTheme"/>
+
+                <HBox spacing="10" alignment="CENTER_RIGHT">
+                    <VBox alignment="CENTER_RIGHT" spacing="2">
+                        <Label fx:id="lblDoctorName" text="Dr. Sana" styleClass="doctor-name"/>
+                        <Label fx:id="lblDoctorSpecialty" text="General Medicine" styleClass="doctor-specialty"/>
+                    </VBox>
+                    <ImageView fx:id="imgDoctorProfile" fitWidth="40" fitHeight="40" styleClass="doctor-profile-image"/>
+                </HBox>
+            </HBox>
+        </HBox>
+    </top>
+
+    <center>
+        <StackPane>
+            <!-- ===== MAIN DASHBOARD ===== -->
+            <VBox fx:id="mainDashboard" styleClass="main-content" StackPane.alignment="CENTER_LEFT">
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="main-scroll">
+                    <VBox styleClass="content-container">
+                        
+                        <!-- ===== AI ASSISTANT PANEL ===== -->
+                        <VBox styleClass="ai-assistant-panel">
+                            <HBox alignment="CENTER_LEFT" spacing="15">
+                                <Label text="🤖" styleClass="ai-assistant-icon"/>
+                                <VBox spacing="5" HBox.hgrow="ALWAYS">
+                                    <Label fx:id="lblAIAssistant" text="Your AI assistant is loading insights..." styleClass="ai-assistant-text" wrapText="true"/>
+                                </VBox>
+                                <Button text="🔄" styleClass="refresh-ai-btn" onAction="#refreshAIAssistant"/>
+                            </HBox>
+                        </VBox>
+
+                        <!-- ===== NETFLIX CAROUSEL ===== -->
+                        <VBox styleClass="carousel-section" HBox.hgrow="ALWAYS">
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="Upcoming Appointments" styleClass="section-header"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="View All Schedule" styleClass="outline-btn" onAction="#showFullSchedule"/>
+                            </HBox>
+
+                            <VBox styleClass="carousel-container" spacing="10">
+                                <ScrollPane fx:id="carouselScrollPane" styleClass="netflix-carousel" 
+                                           fitToHeight="true" hbarPolicy="NEVER" vbarPolicy="NEVER"
+                                           prefHeight="190">
+                                    <HBox fx:id="appointmentsCarousel" styleClass="appointments-carousel"/>
+                                </ScrollPane>
+                            </VBox>
+                        </VBox>
+
+   <!-- ===== BALANCED BOTTOM PANEL ===== -->
+<HBox styleClass="bottom-panel" spacing="40" alignment="TOP_LEFT">
+    
+  <!-- ===== PROMINENT QUICK ACCESS - LEFT SIDE ===== -->
+<VBox alignment="TOP_CENTER" spacing="12" HBox.hgrow="ALWAYS">
+    <Label text="🌀 Quick Access" styleClass="section-header"/>
+    <StackPane fx:id="radarMenu" styleClass="radar-menu-prominent">
+        <Circle radius="85" fill="rgba(59,130,246,0.15)" stroke="rgba(59,130,246,0.4)" strokeWidth="2.5"/>
+        <Label text="👨‍⚕" styleClass="radar-center-icon"/>
+    </StackPane>
+</VBox>
+    <!-- ===== SPACER TO PUSH MEDICAL INSIGHTS TO RIGHT ===== -->
+    <Region HBox.hgrow="ALWAYS"/>
+
+   <!-- ===== BALANCED MEDICAL INSIGHTS - RIGHT SIDE ===== -->
+<VBox styleClass="education-nudge-panel" alignment="TOP_CENTER" spacing="15" HBox.hgrow="ALWAYS">
+    <Label text="💡 Medical Insights" styleClass="section-header"/>
+    
+    <!-- Category Tabs -->
+    <HBox styleClass="education-tabs" spacing="8" alignment="CENTER">
+        <Button text="Guidelines" styleClass="education-tab active" onAction="#showGuidelines"/>
+        <Button text="Research" styleClass="education-tab" onAction="#showResearch"/>
+        <Button text="Efficiency" styleClass="education-tab" onAction="#showEfficiency"/>
+        <Button text="Alerts" styleClass="education-tab" onAction="#showAlerts"/>
+    </HBox>
+    
+    <!-- Content Area -->
+    <VBox styleClass="education-content" alignment="CENTER" prefHeight="100">
+        <Label fx:id="educationText" text="Select a category to view medical insights..." 
+               styleClass="education-text" wrapText="true" textAlignment="CENTER"/>
+    </VBox>
+    
+    <!-- Navigation -->
+    <HBox styleClass="education-nav" spacing="15" alignment="CENTER">
+        <Button text="◀ Previous" styleClass="education-nav-btn" onAction="#previousTip"/>
+        <Label fx:id="educationCounter" text="1/20" styleClass="education-counter"/>
+        <Button text="Next ▶" styleClass="education-nav-btn" onAction="#nextTip"/>
+    </HBox>
+</VBox>
+    
+</HBox>
+
+                    </VBox>
+                </ScrollPane>
+            </VBox>
+
+            <!-- ===== PREMIUM GLASSMORPHISM ANALYTICS DASHBOARD ===== -->
+            <VBox fx:id="fullScheduleView" styleClass="glass-dashboard" visible="false" managed="false" StackPane.alignment="CENTER_LEFT">
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="glass-scroll-pane">
+                    <VBox styleClass="glass-content-container">
+                        
+                        <!-- ===== PREMIUM HEADER ===== -->
+                        <HBox styleClass="glass-header-section">
+                            <padding><Insets top="25" right="30" bottom="25" left="30"/></padding>
+                            
+                            <!-- Doctor Info -->
+                            <HBox alignment="CENTER_LEFT" spacing="15" HBox.hgrow="ALWAYS">
+                                <VBox spacing="4">
+                                    <Label text="Appointments Analytics" styleClass="glass-main-title"/>
+                                    <Label fx:id="lblLiveClock" text="Loading..." styleClass="glass-subtitle"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <!-- Live Status -->
+                            <HBox spacing="15" alignment="CENTER_RIGHT">
+                                <HBox spacing="8" alignment="CENTER_RIGHT">
+                                    <Pane fx:id="syncIndicator" styleClass="glass-sync-indicator"/>
+                                    <Label fx:id="lblLastSync" text="Just now" styleClass="glass-sync-text"/>
+                                </HBox>
+                                <Button text="← Dashboard" styleClass="glass-back-btn" onAction="#showDashboard"/>
+                            </HBox>
+                        </HBox>
+
+                        <!-- ===== 4 GLASS CARDS WITH MINI LINE CHARTS ===== -->
+                        <HBox styleClass="glass-cards-container">
+                            <VBox styleClass="glass-card" HBox.hgrow="ALWAYS">
+                                <Label text="TOTAL APPOINTMENTS" styleClass="glass-card-title"/>
+                                <Label fx:id="lblAnimatedTotal" text="0" styleClass="glass-card-metric"/>
+                                <HBox alignment="CENTER_LEFT" spacing="5">
+                                    <Label text="▲" styleClass="trend-up"/>
+                                    <Label text="+12%" styleClass="trend-text"/>
+                                </HBox>
+                                <Pane fx:id="chartContainer1" styleClass="mini-line-chart" prefHeight="40"/>
+                            </VBox>
+                            
+                            <VBox styleClass="glass-card" HBox.hgrow="ALWAYS">
+                                <Label text="TODAY'S APPOINTMENTS" styleClass="glass-card-title"/>
+                                <Label fx:id="lblAnimatedConfirmed" text="0" styleClass="glass-card-metric"/>
+                                <HBox alignment="CENTER_LEFT" spacing="5">
+                                    <Label text="▲" styleClass="trend-up"/>
+                                    <Label text="+5%" styleClass="trend-text"/>
+                                </HBox>
+                                <Pane fx:id="chartContainer2" styleClass="mini-line-chart" prefHeight="40"/>
+                            </VBox>
+                            
+                            <VBox styleClass="glass-card" HBox.hgrow="ALWAYS">
+                                <Label text="COMPLETED" styleClass="glass-card-title"/>
+                                <Label fx:id="lblAnimatedCompleted" text="0" styleClass="glass-card-metric"/>
+                                <HBox alignment="CENTER_LEFT" spacing="5">
+                                    <Label text="▲" styleClass="trend-up"/>
+                                    <Label text="+8%" styleClass="trend-text"/>
+                                </HBox>
+                                <Pane fx:id="chartContainer3" styleClass="mini-line-chart" prefHeight="40"/>
+                            </VBox>
+                            
+                            <VBox styleClass="glass-card" HBox.hgrow="ALWAYS">
+                                <Label text="PENDING" styleClass="glass-card-title"/>
+                                <Label fx:id="lblAnimatedPending" text="0" styleClass="glass-card-metric"/>
+                                <HBox alignment="CENTER_LEFT" spacing="5">
+                                    <Label text="▼" styleClass="trend-down"/>
+                                    <Label text="-3%" styleClass="trend-text"/>
+                                </HBox>
+                                <Pane fx:id="chartContainer4" styleClass="mini-line-chart" prefHeight="40"/>
+                            </VBox>
+                        </HBox>
+
+                        <!-- ===== TWO-PANEL LAYOUT ===== -->
+                        <HBox styleClass="panels-container">
+                            <padding><Insets top="20" right="30" bottom="30" left="30"/></padding>
+                            
+                            <!-- LEFT PANEL: APPOINTMENT LIST - FIXED GLASSMORPHISM -->
+                            <VBox styleClass="glass-panel" HBox.hgrow="ALWAYS">
+                                <HBox alignment="CENTER_LEFT" styleClass="panel-header">
+                                    <Label text="APPOINTMENT LIST" styleClass="panel-title"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <TextField fx:id="txtScheduleSearch" promptText="Search appointments..." styleClass="glass-search-field"/>
+                                </HBox>
+                                
+                                <!-- COMPACT APPOINTMENTS LIST -->
+                                <VBox fx:id="appointmentsGridView" styleClass="modern-appointments-list" spacing="0" VBox.vgrow="ALWAYS">
+                                    <!-- Content will be populated by controller -->
+                                </VBox>
+                            </VBox>
+                            
+                            <!-- RIGHT PANEL: ANALYTICS OVERVIEW -->
+                            <VBox styleClass="glass-panel" HBox.hgrow="ALWAYS">
+                                <HBox alignment="CENTER_LEFT" styleClass="panel-header">
+                                    <Label text="ANALYTICS OVERVIEW" styleClass="panel-title"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Button text="📊" styleClass="chart-toggle-btn"/>
+                                </HBox>
+                                
+                                <VBox styleClass="analytics-content">
+                                    <!-- Donut Chart - MAKE LARGER -->
+                                    <HBox styleClass="donut-container">
+                                        <Pane fx:id="donutContainer" styleClass="donut-chart" prefWidth="200" prefHeight="200"/>
+                                        <VBox styleClass="chart-legend">
+                                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                                <Pane styleClass="legend-color confirmed-legend"/>
+                                                <Label text="Confirmed (60%)" styleClass="legend-text"/>
+                                            </HBox>
+                                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                                <Pane styleClass="legend-color completed-legend"/>
+                                                <Label text="Completed (25%)" styleClass="legend-text"/>
+                                            </HBox>
+                                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                                <Pane styleClass="legend-color pending-legend"/>
+                                                <Label text="Pending (25%)" styleClass="legend-text"/>
+                                            </HBox>
+                                            <HBox alignment="CENTER_LEFT" spacing="8">
+                                                <Pane styleClass="legend-color cancelled-legend"/>
+                                                <Label text="Cancelled (15%)" styleClass="legend-text"/>
+                                            </HBox>
+                                        </VBox>
+                                    </HBox>
+
+                                    <!-- Line Chart - REPLACE EMPTY BOX -->
+                                    <Pane fx:id="lineContainer" styleClass="line-chart" prefWidth="350" prefHeight="120"/>
+                                </VBox>
+                            </VBox>
+                        </HBox>
+                    </VBox>
+                </ScrollPane>
+            </VBox>
+
+            <!-- ===== ALL PATIENTS VIEW ===== -->
+            <VBox fx:id="allPatientsView" styleClass="main-content" visible="false" managed="false" StackPane.alignment="CENTER_LEFT">
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED">
+                    <VBox styleClass="content-container">
+                        <HBox alignment="CENTER_LEFT" spacing="15">
+                            <Button text="← Back to Dashboard" styleClass="modern-back-btn" onAction="#showDashboard"/>
+                            <VBox spacing="2">
+                                <Label text="👥 All Patients" styleClass="section-header-large"/>
+                                <Label text="Manage your patient database" styleClass="section-subtitle"/>
+                            </VBox>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                <ComboBox fx:id="cbPatientFilter" promptText="🔍 Filter patients" styleClass="modern-filter-combo"/>
+                                <TextField fx:id="txtPatientSearch" promptText="🔍 Search patients..." styleClass="modern-search-field"/>
+                                <Button text="➕ Add Patient" styleClass="success-btn" onAction="#addNewPatient"/>
+                            </HBox>
+                        </HBox>
+
+                        <VBox styleClass="modern-grid-container" style="-fx-padding: 20 0 0 0;">
+                            <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-padding: 0 0 15 0;">
+                                <Label text="🏷 Filter by:" styleClass="filter-section-label"/>
+                                <Button text="All Patients" styleClass="filter-chip active" onAction="#filterPatients"/>
+                                <Button text="Recent" styleClass="filter-chip" onAction="#filterPatients"/>
+                                <Button text="Active" styleClass="filter-chip" onAction="#filterPatients"/>
+                                <Button text="Follow-up" styleClass="filter-chip" onAction="#filterPatients"/>
+                            </HBox>
+                            
+                            <FlowPane fx:id="patientsFlowPane" styleClass="modern-flow-pane" hgap="20" vgap="20"/>
+                        </VBox>
+                    </VBox>
+                </ScrollPane>
+            </VBox>
+
+            <!-- ===== APPOINTMENT DETAILS MODAL ===== -->
+            <StackPane fx:id="modalOverlay" visible="false" managed="false" styleClass="modal-overlay" StackPane.alignment="CENTER">
+                <VBox styleClass="modern-modal-container" prefWidth="1000" prefHeight="750">
+                    <!-- Modal Header -->
+                    <HBox styleClass="modern-modal-header">
+                        <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+                        
+                        <VBox spacing="4" HBox.hgrow="ALWAYS">
+                            <Label fx:id="lblModalPatientName" text="Patient Details" styleClass="modal-title-main"/>
+                            <Label fx:id="lblModalAppointmentTime" text="Appointment details" styleClass="modal-subtitle"/>
+                        </VBox>
+                        
+                        <HBox spacing="10" alignment="CENTER_RIGHT">
+                            <Label fx:id="lblModalStatusBadge" text="CONFIRMED" styleClass="status-badge confirmed"/>
+                            <Label fx:id="lblModalStatus" text="Confirmed" styleClass="detail-value"/>
+                            <Button fx:id="btnCloseModal" text="✕" styleClass="modern-close-btn" onAction="#closeAppointmentModal"/>
+                        </HBox>
+                    </HBox>
+
+                    <!-- ===== MODERN TAB INTERFACE ===== -->
+                    <TabPane fx:id="tabPaneAppointmentDetails" styleClass="modern-tab-pane" tabClosingPolicy="UNAVAILABLE">
+                        <!-- TAB 1: Overview -->
+                        <Tab text="📋 Overview" styleClass="modern-tab">
+                            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" style="-fx-background: transparent;">
+                                <VBox style="-fx-padding: 25;" spacing="25">
+                                    
+                                    <!-- Patient Profile Card -->
+                                    <HBox styleClass="modern-profile-card" spacing="20" alignment="TOP_LEFT">
+                                        <StackPane fx:id="photoContainer" alignment="CENTER" prefWidth="100" prefHeight="100">
+                                            <Circle radius="50" fill="#3b82f6"/>
+                                            <ImageView fx:id="imgModalPatientPhoto" fitWidth="100" fitHeight="100" preserveRatio="false" smooth="true"/>
+                                            <Label fx:id="lblModalPatientInitials" text="AB" styleClass="patient-initials-large"/>
+                                        </StackPane>
+                                        
+                                        <VBox spacing="10" HBox.hgrow="ALWAYS">
+                                            <Label fx:id="lblModalFullName" text="Allan Bah" styleClass="patient-name-large" wrapText="true"/>
+                                            <Label fx:id="lblModalAgeGender" text="21 years, Male" styleClass="patient-details" wrapText="true"/>
+                                            
+                                            <FlowPane hgap="20" vgap="8">
+                                                <VBox spacing="2">
+                                                    <Label text="📞 Phone" styleClass="detail-label"/>
+                                                    <Label fx:id="lblModalPhone" text="76439273" styleClass="detail-value" wrapText="true"/>
+                                                </VBox>
+                                                <VBox spacing="2">
+                                                    <Label text="🩸 Blood Type" styleClass="detail-label"/>
+                                                    <Label fx:id="lblModalBloodType" text="A+" styleClass="detail-value"/>
+                                                </VBox>
+                                                <VBox spacing="2">
+                                                    <Label text="🚨 Emergency" styleClass="detail-label"/>
+                                                    <Label fx:id="lblModalEmergency" text="34140207" styleClass="detail-value" wrapText="true"/>
+                                                </VBox>
+                                                <VBox spacing="2">
+                                                    <Label text="📍 Address" styleClass="detail-label"/>
+                                                    <Label fx:id="lblModalAddress" text="Chinesefarm" styleClass="detail-value" wrapText="true"/>
+                                                </VBox>
+                                                <VBox spacing="2">
+                                                    <Label text="🎂 Date of Birth" styleClass="detail-label"/>
+                                                    <Label fx:id="lblModalDOB" text="-" styleClass="detail-value"/>
+                                                </VBox>
+                                            </FlowPane>
+                                        </VBox>
+                                    </HBox>
+
+                                    <!-- Appointment & Medical Info Cards -->
+                                    <HBox spacing="20" alignment="TOP_LEFT">
+                                        <!-- Appointment Details Card -->
+                                        <VBox styleClass="modern-info-card" prefWidth="480">
+                                            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+                                            
+                                            <Label text="📅 Appointment Details" styleClass="card-header"/>
+                                            
+                                            <VBox spacing="15" style="-fx-padding: 20 0 0 0;">
+                                                <HBox spacing="15" alignment="CENTER_LEFT">
+                                                    <VBox spacing="2">
+                                                        <Label text="Date &amp; Time" styleClass="info-label"/>
+                                                        <Label fx:id="lblModalAppointmentDate" text="Oct 15, 2024 • 9:00 AM" styleClass="info-value"/>
+                                                    </VBox>
+                                                    <VBox spacing="2">
+                                                        <Label text="Time Slot" styleClass="info-label"/>
+                                                        <Label fx:id="lblModalTimeSlot" text="Morning" styleClass="info-value"/>
+                                                    </VBox>
+                                                    <VBox spacing="2">
+                                                        <Label text="Department" styleClass="info-label"/>
+                                                        <Label fx:id="lblModalDepartment" text="General Medicine" styleClass="info-value"/>
+                                                    </VBox>
+                                                </HBox>
+                                                
+                                                <VBox spacing="2">
+                                                    <Label text="Reason for Visit" styleClass="info-label"/>
+                                                    <Label fx:id="lblModalReason" text="Regular checkup and consultation" styleClass="info-value"/>
+                                                </VBox>
+                                                
+                                                <VBox spacing="2">
+                                                    <Label text="Previous Visits" styleClass="info-label"/>
+                                                    <Label text="3 visits in the last 6 months" styleClass="info-value"/>
+                                                </VBox>
+                                            </VBox>
+                                        </VBox>
+
+                                        <!-- Medical Overview Card -->
+                                        <VBox styleClass="modern-info-card" prefWidth="480">
+                                            <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+                                            
+                                            <Label text="🩺 Medical Overview" styleClass="card-header"/>
+                                            
+                                            <VBox spacing="15" style="-fx-padding: 20 0 0 0;">
+                                                <HBox spacing="15" alignment="CENTER_LEFT">
+                                                    <VBox spacing="2" alignment="CENTER">
+                                                        <Label text="💓" styleClass="vital-icon"/>
+                                                        <Label text="Heart Rate" styleClass="vital-label"/>
+                                                        <Label text="72 BPM" styleClass="vital-value normal"/>
+                                                    </VBox>
+                                                    
+                                                    <VBox spacing="2" alignment="CENTER">
+                                                        <Label text="🩸" styleClass="vital-icon"/>
+                                                        <Label text="Blood Pressure" styleClass="vital-label"/>
+                                                        <Label text="120/80" styleClass="vital-value normal"/>
+                                                    </VBox>
+                                                    
+                                                    <VBox spacing="2" alignment="CENTER">
+                                                        <Label text="🌡" styleClass="vital-icon"/>
+                                                        <Label text="Temperature" styleClass="vital-label"/>
+                                                        <Label text="98.6°F" styleClass="vital-value normal"/>
+                                                    </VBox>
+                                                </HBox>
+                                                
+                                                <VBox spacing="8">
+                                                    <Label text="Allergies" styleClass="info-label"/>
+                                                    <Label text="No known allergies" styleClass="info-value"/>
+                                                </VBox>
+                                                
+                                                <VBox spacing="8">
+                                                    <Label text="Current Medications" styleClass="info-label"/>
+                                                    <Label text="None" styleClass="info-value"/>
+                                                </VBox>
+                                            </VBox>
+                                        </VBox>
+                                    </HBox>
+                                </VBox>
+                            </ScrollPane>
+                        </Tab>
+                        
+                        <!-- TAB 2: Medical Notes -->
+                        <Tab text="📝 Medical Notes" styleClass="modern-tab">
+                            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" style="-fx-background: transparent;">
+                                <VBox style="-fx-padding: 25;" spacing="20">
+                                    <VBox styleClass="modern-info-card">
+                                        <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+                                        
+                                        <Label text="📝 Medical Notes &amp; Observations" styleClass="card-header"/>
+                                        
+                                        <VBox spacing="15" style="-fx-padding: 20 0 0 0;">
+                                            <TextArea fx:id="txtMedicalNotes" promptText="Enter examination findings, diagnosis, treatment plan, and recommendations..." 
+                                                      styleClass="modern-textarea" prefRowCount="12"/>
+                                            
+                                            <HBox spacing="10" alignment="CENTER_RIGHT">
+                                                <Button text="💾 Save as Draft" styleClass="outline-btn" onAction="#saveMedicalNotes"/>
+                                                <Button text="🗑 Clear" styleClass="outline-btn" onAction="#clearMedicalNotes"/>
+                                                <Button text="📄 Save &amp; Print" styleClass="success-btn" onAction="#saveAndPrintNotes"/>
+                                            </HBox>
+                                        </VBox>
+                                    </VBox>
+                                </VBox>
+                            </ScrollPane>
+                        </Tab>
+                        
+                        <!-- TAB 3: Actions -->
+                        <Tab text="⚡ Actions" styleClass="modern-tab">
+                            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" style="-fx-background: transparent;">
+                                <VBox style="-fx-padding: 25;" spacing="20">
+                                    
+                                    <!-- Status Management Card -->
+                                    <VBox styleClass="modern-info-card">
+                                        <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+                                        
+                                        <Label text="🔄 Appointment Status" styleClass="card-header"/>
+
+                                        <VBox spacing="15" style="-fx-padding: 20 0 0 0;">
+                                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                                <Label text="Current Status:" styleClass="info-label"/>
+                                                <Label fx:id="lblModalStatusActions" text="Pending" styleClass="info-value"/>
+                                                <Label fx:id="lblModalStatusBadgeActions" text="PENDING" styleClass="status-badge pending"/>
+                                            </HBox>
+                                            
+                                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                                <Button text="✅ Confirm Appointment" styleClass="success-btn" onAction="#confirmAppointment"/>
+                                                <Button text="📋 Complete Consultation" styleClass="modern-primary-btn" onAction="#completeConsultation"/>
+                                                <Button text="🔄 Reschedule" styleClass="modern-outline-btn" onAction="#rescheduleAppointment"/>
+                                                <Button text="❌ Cancel" styleClass="modern-outline-btn" style="-fx-text-fill: #dc2626;" onAction="#cancelAppointment"/>
+                                            </HBox>
+                                            
+                                            <Separator/>
+                                            
+                                            <Label text="Status Workflow: Pending → Confirm → Confirmed → Complete → Completed" 
+                                                   styleClass="info-label" style="-fx-font-size: 12px; -fx-text-fill: #64748b;"/>
+                                        </VBox>
+                                    </VBox>
+
+                                    <!-- ===== QUICK ACTIONS ===== -->
+                                    <VBox styleClass="quick-actions-section">
+                                        <Label text="⚡ Quick Actions" styleClass="section-header"/>
+                                        <FlowPane styleClass="quick-actions-container" hgap="10" vgap="10">
+                                            <Button text="➕ New Patient" styleClass="quick-action-btn" onAction="#addNewPatient"/>
+                                            <Button text="📝 Medical Notes" styleClass="quick-action-btn" onAction="#writeMedicalNotes"/>
+                                            <Button text="💊 Prescription" styleClass="quick-action-btn" onAction="#prescribeMedication"/>
+                                            <Button text="🧪 Lab Order" styleClass="quick-action-btn" onAction="#orderLabTests"/>
+                                            <Button text="📋 Quick Report" styleClass="quick-action-btn" onAction="#generateQuickReport"/>
+                                            <Button text="🔄 Sync Data" styleClass="quick-action-btn" onAction="#syncData"/>
+                                        </FlowPane>
+                                    </VBox>
+                                </VBox>
+                            </ScrollPane>
+                        </Tab>
+                        
+                        <!-- TAB 4: Messages -->
+                        <Tab text="💬 Messages" styleClass="modern-tab">
+                            <VBox style="-fx-padding: 0;" spacing="0">
+                                <!-- Chat Header -->
+                                <HBox styleClass="chat-header">
+                                    <padding><Insets top="15" right="20" bottom="15" left="20"/></padding>
+                                    <VBox spacing="2" HBox.hgrow="ALWAYS">
+                                        <Label fx:id="lblChatPatientName" text="Patient Chat" styleClass="chat-patient-name"/>
+                                        <Label fx:id="lblChatAppointmentInfo" text="Select an appointment to start chatting" styleClass="chat-appointment-info"/>
+                                    </VBox>
+                                    <HBox spacing="10" alignment="CENTER_RIGHT">
+                                        <Button fx:id="btnAttachment" text="📎" styleClass="chat-header-btn" onAction="#openAttachment"/>
+                                        <Button fx:id="btnTemplates" text="📋" styleClass="chat-header-btn" onAction="#showTemplatesPopup"/>
+                                        <Button fx:id="btnCall" text="📞" styleClass="chat-header-btn" onAction="#startVoiceCall"/>
+                                    </HBox>
+                                </HBox>
+
+                                <!-- Messages Area -->
+                                <VBox fx:id="messagesContainer" styleClass="messages-container" VBox.vgrow="ALWAYS">
+                                    <ScrollPane fx:id="messagesScrollPane" fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" styleClass="messages-scroll-pane">
+                                        <VBox fx:id="messagesArea" styleClass="messages-area"/>
+                                    </ScrollPane>
+                                </VBox>
+
+                                <!-- Typing Area -->
+                                <VBox styleClass="typing-container">
+                                    <!-- Template Quick Select -->
+                                    <HBox fx:id="templateQuickSelect" styleClass="template-quick-select" visible="false">
+                                        <padding><Insets top="10" right="15" bottom="5" left="15"/></padding>
+                                        <Label text="Quick replies:" styleClass="template-label"/>
+                                        <HBox fx:id="quickTemplatesContainer" spacing="5" HBox.hgrow="ALWAYS"/>
+                                        <Button text="✕" styleClass="template-close-btn" onAction="#hideTemplates"/>
+                                    </HBox>
+                                    
+                                    <!-- Message Input -->
+                                    <HBox styleClass="message-input-container">
+                                        <padding><Insets top="10" right="15" bottom="15" left="15"/></padding>
+                                        
+                                        <Button fx:id="btnEmoji" text="😊" styleClass="emoji-btn" onAction="#toggleEmojiPicker"/>
+                                        
+                                        <TextArea fx:id="txtMessageInput" promptText="Type a message..." styleClass="message-textarea" 
+                                                 HBox.hgrow="ALWAYS" wrapText="true" prefRowCount="2"/>
+                                        
+                                        <VBox spacing="5" alignment="CENTER">
+                                            <Button fx:id="btnSendMessage" text="➤" styleClass="send-message-btn" onAction="#sendMessage"/>
+                                            <Label fx:id="lblTypingIndicator" text="Patient is typing..." styleClass="typing-indicator" visible="false"/>
+                                        </VBox>
+                                    </HBox>
+                                </VBox>
+                            </VBox>
+                        </Tab>
+                    </TabPane>
+                </VBox>
+            </StackPane>
+
+            <!-- BACKDROP OVERLAY -->
+            <Pane fx:id="sidebarBackdrop" styleClass="sidebar-backdrop" visible="false" managed="false" StackPane.alignment="TOP_LEFT"/>
+
+            <!-- SIDEBAR MENU -->
+            <VBox fx:id="sidebarContent" styleClass="sidebar" visible="false" managed="false" StackPane.alignment="TOP_LEFT">
+                <VBox styleClass="sidebar-header">
+                    <Label text="Doctor Menu" styleClass="sidebar-title"/>
+                </VBox>
+
+                <VBox styleClass="sidebar-nav">
+                    <Button text="📊 Dashboard" styleClass="sidebar-btn" onAction="#showDashboard"/>
+                    <Button text="📅 Appointments" styleClass="sidebar-btn" onAction="#showAppointments"/>
+                    <Button text="👥 Patients" styleClass="sidebar-btn" onAction="#showPatients"/>
+                    <Button text="💊 Prescriptions" styleClass="sidebar-btn" onAction="#showPrescriptions"/>
+                    <Button text="🧪 Lab Results" styleClass="sidebar-btn" onAction="#showLabResults"/>
+                    <Button text="📈 Analytics" styleClass="sidebar-btn" onAction="#showAnalytics"/>
+                    <Button text="⚙ Settings" styleClass="sidebar-btn" onAction="#showSettings"/>
+                    <Region VBox.vgrow="ALWAYS"/>
+                    <Button text="🚪 Logout" styleClass="sidebar-btn logout" onAction="#handleLogout"/>
+                </VBox>
+            </VBox>
+        </StackPane>
+    </center>
+</BorderPane>

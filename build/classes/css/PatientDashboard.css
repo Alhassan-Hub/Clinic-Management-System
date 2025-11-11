@@ -1,0 +1,2050 @@
+/* Premium Patient Dashboard CSS - COMPLETE & ENHANCED */
+.root {
+    -primary: #2563eb;
+    -primary-dark: #1d4ed8;
+    -primary-light: #dbeafe;
+    -success: #10b981;
+    -warning: #f59e0b;
+    -danger: #ef4444;
+    -gray-50: #f8fafc;
+    -gray-100: #f1f5f9;
+    -gray-200: #e2e8f0;
+    -gray-300: #cbd5e1;
+    -gray-400: #94a3b8;
+    -gray-500: #64748b;
+    -gray-600: #475569;
+    -gray-800: #1e293b;
+    -white: #ffffff;
+}
+
+/* Premium Navigation - ENHANCED */
+.premium-nav-bar {
+    -fx-background-color: linear-gradient(to right, #2563eb, #1d4ed8);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 15, 0, 0, 4);
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.premium-brand {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(one-pass-box, rgba(0,0,0,0.2), 2, 0, 1, 1);
+}
+
+.premium-subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: rgba(255,255,255,0.9);
+    -fx-font-weight: 500;
+}
+
+.premium-nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(255,255,255,0.9);
+    -fx-font-weight: 600;
+    -fx-font-size: 14px;
+    -fx-padding: 12 18;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-cursor: hand;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-border-width: 1;
+    -fx-transition: all 0.3s ease;
+}
+
+.premium-nav-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-text-fill: white;
+    -fx-border-color: white;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+/* Premium Cards - MODERNIZED */
+.premium-card {
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #f8fafc);
+    -fx-background-radius: 16;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 16;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 12, 0, 0, 6);
+    -fx-transition: all 0.3s ease;
+}
+
+.premium-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.15), 20, 0, 0, 8);
+    -fx-border-color: #bfdbfe;
+    -fx-translate-y: -2;
+}
+
+.premium-card-header {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+/* Welcome Section - ENHANCED */
+.premium-welcome-main {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+    -fx-effect: dropshadow(one-pass-box, rgba(0,0,0,0.1), 1, 0, 1, 1);
+}
+
+.premium-welcome-sub {
+    -fx-font-size: 14px;
+    -fx-text-fill: #475569;
+    -fx-font-weight: 500;
+}
+
+.premium-patient-id {
+    -fx-font-size: 13px;
+    -fx-text-fill: #475569;
+    -fx-font-weight: 600;
+}
+
+.premium-member-since {
+    -fx-font-size: 12px;
+    -fx-text-fill: #475569;
+}
+
+/* Horizontal Vital Signs - IMPROVED */
+.premium-vital-card-horizontal {
+    -fx-padding: 12;
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #f8fafc);
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.04), 6, 0, 0, 3);
+    -fx-pref-width: 100;
+    -fx-pref-height: 80;
+    -fx-alignment: CENTER_LEFT;
+    -fx-transition: all 0.3s ease;
+}
+
+.premium-vital-card-horizontal:hover {
+    -fx-background-color: linear-gradient(to bottom right, #f0f9ff, #e0f2fe);
+    -fx-border-color: #2563eb;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.15), 8, 0, 0, 4);
+    -fx-translate-y: -1;
+}
+
+.premium-vital-icon-small {
+    -fx-font-size: 14px;
+}
+
+.premium-vital-label-small {
+    -fx-font-size: 11px;
+    -fx-text-fill: #475569;
+    -fx-font-weight: 600;
+}
+
+.premium-vital-value-small {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.premium-vital-unit {
+    -fx-font-size: 10px;
+    -fx-text-fill: #64748b;
+    -fx-font-weight: 500;
+}
+
+.premium-status-neutral-small {
+    -fx-text-fill: #64748b;
+    -fx-font-weight: 500;
+    -fx-font-size: 10px;
+    -fx-padding: 2 6;
+    -fx-background-color: linear-gradient(to right, #f1f5f9, #e2e8f0);
+    -fx-background-radius: 8;
+}
+
+/* COMPACT CALENDAR STYLES - PERFECTLY ALIGNED */
+.premium-calendar-title-compact {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.premium-calendar-nav-btn-compact {
+    -fx-background-color: linear-gradient(to bottom, #ffffff, #f8fafc);
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 8;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+    -fx-min-width: 30;
+    -fx-transition: all 0.2s ease;
+}
+
+.premium-calendar-nav-btn-compact:hover {
+    -fx-background-color: linear-gradient(to bottom, #2563eb, #1d4ed8);
+    -fx-text-fill: white;
+    -fx-border-color: #2563eb;
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+/* Calendar Day Headers - COMPACT & ALIGNED */
+.calendar-day-header {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #475569;
+    -fx-alignment: CENTER;
+    -fx-padding: 8 0;
+    -fx-background-color: transparent;
+    -fx-min-width: 35;
+    -fx-pref-width: 35;
+    -fx-max-width: 35;
+}
+
+/* Calendar Day Cells - PERFECT ALIGNMENT */
+.calendar-day-cell {
+    -fx-background-color: linear-gradient(to bottom, #ffffff, #f8fafc);
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 0.5;
+    -fx-alignment: CENTER;
+    -fx-padding: 6 0;
+    -fx-min-height: 35;
+    -fx-pref-height: 35;
+    -fx-min-width: 35;
+    -fx-pref-width: 35;
+    -fx-max-width: 35;
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-font-size: 12px;
+    -fx-font-weight: 500;
+    -fx-cursor: hand;
+    -fx-transition: all 0.2s ease;
+}
+
+.calendar-day-cell:hover {
+    -fx-background-color: linear-gradient(to bottom, #dbeafe, #bfdbfe);
+    -fx-border-color: #2563eb;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.calendar-today {
+    -fx-background-color: linear-gradient(to bottom, #2563eb, #1d4ed8);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.3), 6, 0, 0, 3);
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+}
+
+.calendar-other-month {
+    -fx-background-color: linear-gradient(to bottom, #f1f5f9, #e2e8f0);
+    -fx-text-fill: #94a3b8;
+}
+
+.premium-today-label-compact {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+    -fx-font-weight: 500;
+    -fx-alignment: CENTER;
+}
+
+/* Calendar Container */
+.premium-calendar-container-compact {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+/* Wide Action Buttons - ENHANCED */
+.premium-action-btn-wide {
+    -fx-background-color: linear-gradient(to bottom, #ffffff, #f8fafc);
+    -fx-text-fill: #1e293b;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-padding: 12 18;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER;
+    -fx-transition: all 0.3s ease;
+}
+
+.premium-action-btn-wide:hover {
+    -fx-background-color: linear-gradient(to bottom, #dbeafe, #bfdbfe);
+    -fx-text-fill: #2563eb;
+    -fx-border-color: #2563eb;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.15), 8, 0, 0, 4);
+    -fx-translate-y: -2;
+}
+
+/* Buttons - MODERNIZED */
+.premium-primary-btn {
+    -fx-background-color: linear-gradient(to right, #2563eb, #1d4ed8);
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-padding: 10 16;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+}
+
+.premium-primary-btn:hover {
+    -fx-background-color: linear-gradient(to right, #1d4ed8, #1e40af);
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.3), 8, 0, 0, 4);
+    -fx-translate-y: -1;
+}
+
+.premium-outline-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #64748b;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-padding: 6 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+}
+
+.premium-outline-btn:hover {
+    -fx-background-color: linear-gradient(to right, #f8fafc, #f1f5f9);
+    -fx-border-color: #2563eb;
+    -fx-text-fill: #2563eb;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+/* Form Labels */
+.premium-form-label-compact {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #1e293b;
+}
+
+.premium-form-value-compact {
+    -fx-font-size: 12px;
+    -fx-text-fill: #475569;
+    -fx-font-weight: 500;
+}
+
+/* Appointment Cards - ENHANCED */
+.appointment-card {
+    -fx-background-color: linear-gradient(to right, #f8fafc, #f1f5f9);
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.04), 4, 0, 0, 2);
+    -fx-transition: all 0.3s ease;
+}
+
+.appointment-card:hover {
+    -fx-background-color: linear-gradient(to right, #f0f9ff, #e0f2fe);
+    -fx-border-color: #2563eb;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.15), 6, 0, 0, 3);
+    -fx-translate-y: -1;
+}
+
+.appointment-date {
+    -fx-font-weight: bold;
+    -fx-text-fill: #2563eb;
+    -fx-font-size: 13px;
+}
+
+.appointment-detail {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+}
+
+/* Empty States */
+.premium-empty-state {
+    -fx-text-fill: #64748b;
+    -fx-font-style: italic;
+    -fx-alignment: CENTER;
+    -fx-padding: 20;
+    -fx-font-size: 13px;
+}
+
+/* ScrollPane - SMOOTH */
+.scroll-pane {
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: linear-gradient(to bottom, #cbd5e1, #94a3b8);
+    -fx-background-radius: 4;
+    -fx-transition: all 0.3s ease;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: linear-gradient(to bottom, #94a3b8, #64748b);
+}
+
+/* Ensure full width */
+.border-pane {
+    -fx-pref-width: 100%;
+    -fx-pref-height: 100%;
+}
+
+.stack-pane {
+    -fx-pref-width: 100%;
+    -fx-pref-height: 100%;
+}
+
+.scroll-pane {
+    -fx-fit-to-width: true;
+    -fx-pref-width: 100%;
+}
+
+/* Profile Message Styles */
+.premium-profile-message {
+    -fx-text-fill: #666;
+    -fx-font-size: 14px;
+    -fx-wrap-text: true;
+}
+
+.premium-profile-hint {
+    -fx-text-fill: #888;
+    -fx-font-size: 12px;
+    -fx-font-style: italic;
+}
+
+/* ===== WELLNESS TIPS - COMPLETE STYLING ===== */
+.wellness-tip-item {
+    -fx-padding: 12 10;
+    -fx-border-color: transparent;
+    -fx-transition: all 0.5s ease;
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-border-color: #e2e8f0;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+    -fx-text-fill: #475569;
+    -fx-wrap-text: true;
+}
+
+.wellness-tip-item:hover {
+    -fx-background-color: #f0f9ff;
+    -fx-border-color: #bfdbfe;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.1), 4, 0, 0, 2);
+    -fx-translate-y: -1;
+}
+
+/* Tip rotation animation container */
+.tips-container {
+    -fx-min-height: 60;
+    -fx-pref-height: 60;
+}
+
+/* ===== HEALTH GOALS - COMPLETE STYLING ===== */
+.health-goal-card {
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #f8fafc);
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 14;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.04), 4, 0, 0, 2);
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+}
+
+.health-goal-card:hover {
+    -fx-background-color: linear-gradient(to bottom right, #f0f9ff, #e0f2fe);
+    -fx-border-color: #2563eb;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.15), 8, 0, 0, 4);
+    -fx-translate-y: -2;
+}
+
+.health-goal-card:pressed {
+    -fx-translate-y: 0;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.1), 4, 0, 0, 2);
+}
+
+/* Goal Header */
+.goal-header {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 8;
+}
+
+.goal-icon {
+    -fx-font-size: 16px;
+}
+
+.goal-title {
+    -fx-font-weight: 700;
+    -fx-text-fill: #1e293b;
+    -fx-font-size: 13px;
+}
+
+.goal-progress-text {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+}
+
+/* Progress Bars */
+.health-goal-progress {
+    -fx-pref-height: 8;
+    -fx-min-height: 8;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-background-color: #e2e8f0;
+}
+
+.health-goal-progress .bar {
+    -fx-background-color: linear-gradient(to right, #2563eb, #1d4ed8);
+    -fx-background-radius: 4;
+    -fx-padding: 2;
+}
+
+.health-goal-progress .track {
+    -fx-background-color: #e2e8f0;
+    -fx-background-radius: 4;
+}
+
+/* Goal Description */
+.goal-description {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+    -fx-wrap-text: true;
+}
+
+/* Progress Percentage */
+.goal-percentage {
+    -fx-text-fill: #475569;
+    -fx-font-size: 10px;
+    -fx-font-weight: 700;
+}
+
+/* Goal Action Buttons */
+.goal-action-btn {
+    -fx-background-color: linear-gradient(to right, #2563eb, #1d4ed8);
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-font-size: 11px;
+    -fx-padding: 6 12;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+}
+
+.goal-action-btn:hover {
+    -fx-background-color: linear-gradient(to right, #1d4ed8, #1e40af);
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.3), 6, 0, 0, 3);
+}
+
+/* Achievement Badges */
+.goal-badge {
+    -fx-text-fill: white;
+    -fx-font-size: 9px;
+    -fx-font-weight: 800;
+    -fx-padding: 2 6;
+    -fx-background-radius: 8;
+    -fx-background-color: #10b981;
+}
+
+.goal-badge-completed {
+    -fx-background-color: #10b981;
+}
+
+.goal-badge-inprogress {
+    -fx-background-color: #f59e0b;
+}
+
+.goal-badge-new {
+    -fx-background-color: #64748b;
+}
+
+/* Notification Items */
+.notification-item {
+    -fx-padding: 8 0;
+    -fx-border-color: transparent;
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 10;
+}
+
+/* Status Styles */
+.status-normal {
+    -fx-text-fill: #10b981;
+    -fx-font-weight: 600;
+}
+
+.status-warning {
+    -fx-text-fill: #f59e0b;
+    -fx-font-weight: 600;
+}
+
+.status-critical {
+    -fx-text-fill: #ef4444;
+    -fx-font-weight: 600;
+}
+
+/* Circular Image Styles */
+.circular-image {
+    -fx-background-radius: 50%;
+    -fx-border-radius: 50%;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+/* Additional styles for profile panel */
+.profile-name {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.profile-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748b;
+}
+
+.section-header {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.card-header {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.form-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #374151;
+}
+
+.form-value {
+    -fx-font-size: 14px;
+    -fx-text-fill: #6b7280;
+}
+
+.modern-input {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14;
+    -fx-font-size: 14px;
+    -fx-transition: all 0.3s ease;
+}
+
+.modern-input:focused {
+    -fx-border-color: #2563eb;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.2), 8, 0, 0, 3);
+}
+
+.modern-combo {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 10 14;
+}
+
+.modern-datepicker {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.action-btn {
+    -fx-background-color: #2563eb;
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-padding: 10 18;
+    -fx-background-radius: 8;
+    -fx-transition: all 0.3s ease;
+}
+
+.action-btn:hover {
+    -fx-background-color: #1d4ed8;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.3), 6, 0, 0, 3);
+}
+
+.success-btn {
+    -fx-background-color: #10b981;
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-padding: 10 18;
+    -fx-background-radius: 8;
+}
+
+.danger-btn {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-padding: 10 18;
+    -fx-background-radius: 8;
+}
+
+.outline-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #64748b;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 10 18;
+}
+
+.empty-state {
+    -fx-text-fill: #9ca3af;
+    -fx-font-style: italic;
+    -fx-font-size: 16px;
+}
+
+.modern-card {
+    -fx-background-color: #ffffff;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 12, 0, 0, 6);
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-transition: all 0.3s ease;
+}
+
+.modern-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.12), 16, 0, 0, 8);
+    -fx-translate-y: -2;
+}
+
+/* ===== THEME SYSTEM - ENHANCED ===== */
+.theme-toggle-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-padding: 8 12;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-cursor: hand;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-transition: all 0.3s ease;
+}
+
+.theme-toggle-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+    -fx-rotate: 15;
+}
+
+/* DISTINCT THEME BACKGROUNDS */
+.theme-blue {
+    -fx-background-color: #e0f2fe;
+}
+
+.theme-clean {
+    -fx-background-color: #ffffff;
+}
+
+.theme-professional {
+    -fx-background-color: #f1f5f9;
+}
+
+.theme-dark {
+    -fx-background-color: #1e293b;
+}
+
+/* Dark theme adjustments */
+.theme-dark .premium-card {
+    -fx-background-color: #334155;
+    -fx-border-color: #475569;
+}
+
+.theme-dark .premium-card-header {
+    -fx-text-fill: #ffffff;
+}
+
+.theme-dark .premium-welcome-main {
+    -fx-text-fill: #ffffff;
+}
+
+.theme-dark .premium-welcome-sub {
+    -fx-text-fill: #cbd5e1;
+}
+
+.theme-dark .premium-form-label-compact {
+    -fx-text-fill: #f1f5f9;
+}
+
+.theme-dark .premium-form-value-compact {
+    -fx-text-fill: #cbd5e1;
+}
+
+.theme-dark .premium-vital-card-horizontal {
+    -fx-background-color: #475569;
+    -fx-border-color: #64748b;
+}
+
+.theme-dark .premium-vital-value-small {
+    -fx-text-fill: #ffffff;
+}
+
+.theme-dark .premium-vital-label-small {
+    -fx-text-fill: #cbd5e1;
+}
+
+.theme-dark .wellness-tip-item {
+    -fx-background-color: #334155;
+    -fx-border-color: #475569;
+    -fx-text-fill: #cbd5e1;
+}
+
+.theme-dark .wellness-tip-item:hover {
+    -fx-background-color: #3c4a5f;
+    -fx-border-color: #2563eb;
+}
+
+.theme-dark .health-goal-card {
+    -fx-background-color: #334155;
+    -fx-border-color: #475569;
+}
+
+.theme-dark .health-goal-card:hover {
+    -fx-background-color: #3c4a5f;
+    -fx-border-color: #2563eb;
+}
+
+.theme-dark .goal-title {
+    -fx-text-fill: #f1f5f9;
+}
+
+.theme-dark .goal-description {
+    -fx-text-fill: #94a3b8;
+}
+
+.theme-dark .health-goal-progress {
+    -fx-background-color: #475569;
+}
+
+.theme-dark .health-goal-progress .track {
+    -fx-background-color: #475569;
+}
+
+/* Ensure theme backgrounds work */
+.theme-blue .scroll-pane,
+.theme-blue .stack-pane,
+.theme-blue .vbox {
+    -fx-background-color: #e0f2fe;
+}
+
+.theme-clean .scroll-pane,
+.theme-clean .stack-pane, 
+.theme-clean .vbox {
+    -fx-background-color: #ffffff;
+}
+
+.theme-professional .scroll-pane,
+.theme-professional .stack-pane,
+.theme-professional .vbox {
+    -fx-background-color: #f1f5f9;
+}
+
+.theme-dark .scroll-pane,
+.theme-dark .stack-pane,
+.theme-dark .vbox {
+    -fx-background-color: #1e293b;
+}
+
+/* Animation keyframes for future enhancements */
+@keyframes fadeIn {
+    from { -fx-opacity: 0; }
+    to { -fx-opacity: 1; }
+}
+
+@keyframes slideIn {
+    from { -fx-translate-y: 20; -fx-opacity: 0; }
+    to { -fx-translate-y: 0; -fx-opacity: 1; }
+}
+
+@keyframes pulse {
+    0% { -fx-scale-x: 1; -fx-scale-y: 1; }
+    50% { -fx-scale-x: 1.02; -fx-scale-y: 1.02; }
+    100% { -fx-scale-x: 1; -fx-scale-y: 1; }
+}
+
+/* Apply animations */
+.wellness-tip-item {
+    -fx-animation: fadeIn 0.5s ease-out;
+}
+
+.health-goal-card:hover {
+    -fx-animation: pulse 0.6s ease-in-out;
+}
+
+/* Responsive design helpers */
+@media (max-width: 1200px) {
+    .premium-card {
+        -fx-pref-width: 100%;
+    }
+}
+
+@media (max-width: 768px) {
+    .health-goal-card {
+        -fx-padding: 10;
+    }
+    
+    .wellness-tip-item {
+        -fx-padding: 10 8;
+    }
+    
+    .premium-nav-bar {
+        -fx-padding: 10 15;
+    }
+}
+
+/* ===== NOTIFICATION BUTTON & BADGE ===== */
+.notification-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(255,255,255,0.9);
+    -fx-font-size: 18px;
+    -fx-padding: 8 12;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-cursor: hand;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-transition: all 0.3s ease;
+}
+
+.notification-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+.notification-badge {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 6;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 0, 1);
+}
+
+/* ===== NOTIFICATION POPUP ===== */
+.notification-popup {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 15, 0, 0, 5);
+    -fx-padding: 0;
+}
+
+.notification-popup-header {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 12 12 0 0;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 15 20;
+}
+
+.notification-popup-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.notification-popup-content {
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+.notification-popup-empty {
+    -fx-text-fill: #64748b;
+    -fx-font-style: italic;
+    -fx-padding: 30 20;
+    -fx-alignment: CENTER;
+    -fx-font-size: 14px;
+}
+
+.notification-item-popup {
+    -fx-padding: 12 15;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 0 0 1 0;
+    -fx-background-color: transparent;
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+}
+
+.notification-item-popup:hover {
+    -fx-background-color: #f8fafc;
+}
+
+.notification-item-popup:last-child {
+    -fx-border-width: 0;
+}
+
+.notification-popup-footer {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 0 0 12 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 10 20;
+}
+
+/* ===== HORIZONTAL HEALTH GOALS ===== */
+.horizontal-goal-card {
+    -fx-background-color: linear-gradient(to bottom right, #ffffff, #f8fafc);
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-padding: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.04), 4, 0, 0, 2);
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+    -fx-pref-width: 160;
+    -fx-pref-height: 80;
+}
+
+.horizontal-goal-card:hover {
+    -fx-background-color: linear-gradient(to bottom right, #f0f9ff, #e0f2fe);
+    -fx-border-color: #2563eb;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.15), 8, 0, 0, 4);
+    -fx-translate-y: -2;
+}
+
+.horizontal-goal-header {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 8;
+}
+
+.horizontal-goal-progress {
+    -fx-pref-height: 6;
+    -fx-min-height: 6;
+    -fx-background-radius: 3;
+    -fx-border-radius: 3;
+    -fx-background-color: #e2e8f0;
+}
+
+.horizontal-goal-progress .bar {
+    -fx-background-color: linear-gradient(to right, #2563eb, #1d4ed8);
+    -fx-background-radius: 3;
+    -fx-padding: 1;
+}
+
+.horizontal-goal-action-btn {
+    -fx-background-color: linear-gradient(to right, #2563eb, #1d4ed8);
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+    -fx-font-size: 10px;
+    -fx-padding: 4 8;
+    -fx-background-radius: 4;
+    -fx-cursor: hand;
+}
+
+/* ===== COMPACT WELLNESS TIPS ===== */
+.compact-wellness-tip {
+    -fx-padding: 8 10;
+    -fx-border-color: transparent;
+    -fx-transition: all 0.5s ease;
+    -fx-background-color: #f8f9fa;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-border-color: #e2e8f0;
+    -fx-cursor: hand;
+    -fx-font-size: 12px;
+    -fx-text-fill: #475569;
+    -fx-wrap-text: true;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.compact-wellness-tip:hover {
+    -fx-background-color: #f0f9ff;
+    -fx-border-color: #bfdbfe;
+    -fx-effect: dropshadow(three-pass-box, rgba(37, 99, 235, 0.1), 4, 0, 0, 2);
+}
+
+/* Update existing wellness tip container for compact size */
+.wellness-tips-container-compact {
+    -fx-min-height: 40;
+    -fx-pref-height: 40;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Dark theme support for new elements */
+.theme-dark .notification-popup {
+    -fx-background-color: #334155;
+    -fx-border-color: #475569;
+}
+
+.theme-dark .notification-popup-header {
+    -fx-background-color: #475569;
+    -fx-border-color: #64748b;
+}
+
+.theme-dark .notification-popup-title {
+    -fx-text-fill: #f1f5f9;
+}
+
+.theme-dark .notification-item-popup {
+    -fx-border-color: #475569;
+}
+
+.theme-dark .notification-item-popup:hover {
+    -fx-background-color: #3c4a5f;
+}
+
+.theme-dark .notification-popup-footer {
+    -fx-background-color: #475569;
+    -fx-border-color: #64748b;
+}
+
+.theme-dark .horizontal-goal-card {
+    -fx-background-color: #334155;
+    -fx-border-color: #475569;
+}
+
+.theme-dark .horizontal-goal-card:hover {
+    -fx-background-color: #3c4a5f;
+    -fx-border-color: #2563eb;
+}
+
+.theme-dark .compact-wellness-tip {
+    -fx-background-color: #334155;
+    -fx-border-color: #475569;
+    -fx-text-fill: #cbd5e1;
+}
+
+.theme-dark .compact-wellness-tip:hover {
+    -fx-background-color: #3c4a5f;
+    -fx-border-color: #2563eb;
+}
+
+/* ===== MESSAGING SYSTEM STYLES ===== */
+
+/* Messages Panel Container */
+.messages-panel {
+    -fx-background-color: #f8fafc;
+}
+
+/* Messages List Styles */
+.messages-list {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.messages-list .list-cell {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+.messages-list .list-cell:filled {
+    -fx-background-color: transparent;
+}
+
+.messages-list .list-cell:filled:selected {
+    -fx-background-color: #dbeafe;
+}
+
+.messages-list .list-cell:filled:hover {
+    -fx-background-color: #f1f5f9;
+}
+
+/* Message Item Card */
+.message-item {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.04), 4, 0, 0, 2);
+    -fx-cursor: hand;
+}
+
+.message-item:hover {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #cbd5e1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 6, 0, 0, 3);
+}
+
+.message-item-unread {
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 1.5;
+    -fx-background-color: #f0f9ff;
+}
+
+/* Unread Dot */
+.unread-dot {
+    -fx-fill: #ef4444;
+    -fx-effect: dropshadow(three-pass-box, rgba(239,68,68,0.3), 3, 0, 0, 1);
+}
+
+/* Message Type Badges */
+.badge-appointment {
+    -fx-background-color: #d1fae5;
+    -fx-text-fill: #065f46;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-padding: 2 8;
+    -fx-background-radius: 10;
+}
+
+.badge-lab {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #991b1b;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-padding: 2 8;
+    -fx-background-radius: 10;
+}
+
+.badge-prescription {
+    -fx-background-color: #e0e7ff;
+    -fx-text-fill: #3730a3;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-padding: 2 8;
+    -fx-background-radius: 10;
+}
+
+.badge-general {
+    -fx-background-color: #e0f2fe;
+    -fx-text-fill: #0369a1;
+    -fx-font-weight: bold;
+    -fx-font-size: 10px;
+    -fx-padding: 2 8;
+    -fx-background-radius: 10;
+}
+
+/* Message Detail Panel */
+.message-detail-panel {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 8, 0, 0, 4);
+}
+
+/* Notification Badge */
+.notification-badge {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 1 5;
+    -fx-background-radius: 10;
+    -fx-min-width: 18;
+    -fx-min-height: 18;
+    -fx-alignment: center;
+}
+
+/* Quick Action Message Button */
+.quick-action-message {
+    -fx-background-color: linear-gradient(to right, #3b82f6, #1d4ed8);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-background-radius: 10;
+    -fx-padding: 10 15;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.3), 6, 0, 0, 2);
+}
+
+.quick-action-message:hover {
+    -fx-background-color: linear-gradient(to right, #2563eb, #1e40af);
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.5), 8, 0, 0, 3);
+}
+
+.quick-action-message:pressed {
+    -fx-background-color: linear-gradient(to right, #1d4ed8, #1e3a8a);
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.2), 4, 0, 0, 1);
+}
+
+/* Notification Popup */
+.notification-popup {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 15, 0, 0, 5);
+}
+
+.notification-item {
+    -fx-background-color: transparent;
+    -fx-border-color: #f1f5f9;
+    -fx-border-width: 0 0 1 0;
+    -fx-cursor: hand;
+}
+
+.notification-item:hover {
+    -fx-background-color: #f8fafc;
+}
+
+/* Search Field */
+.message-search {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 8 15;
+    -fx-font-size: 13px;
+}
+
+.message-search:focused {
+    -fx-border-color: #3b82f6;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.2), 5, 0, 0, 2);
+}
+
+/* Toolbar Buttons */
+.toolbar-btn {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.toolbar-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.3);
+}
+
+.back-btn {
+    -fx-background-color: rgba(255,255,255,0.15);
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.back-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.25);
+}
+
+/* Empty State */
+.empty-state {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 14px;
+    -fx-alignment: center;
+    -fx-padding: 40;
+}
+
+/* Message Preview Text */
+.message-preview {
+    -fx-text-fill: #475569;
+    -fx-font-size: 13px;
+    -fx-wrap-text: true;
+}
+
+/* Doctor Name in Message */
+.doctor-name {
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-text-fill: #1e293b;
+}
+
+/* Time Label */
+.message-time {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+}
+
+/* Scrollbar Styling */
+.messages-scroll-pane {
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+}
+
+.messages-scroll-pane .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.messages-scroll-pane .scroll-bar:vertical .track {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 0;
+}
+
+.messages-scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 4;
+}
+
+.messages-scroll-pane .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #94a3b8;
+}
+
+/* Mark All Read Button */
+.mark-read-btn {
+    -fx-background-color: #10b981;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+
+.mark-read-btn:hover {
+    -fx-background-color: #059669;
+}
+
+/* Responsive Design */
+@media (max-width: 800px) {
+    .message-item {
+        -fx-padding: 10px !important;
+    }
+    
+    .message-detail-panel {
+        -fx-padding: 15px !important;
+    }
+}
+
+/* Animation Classes */
+.fade-in {
+    -fx-opacity: 0;
+    -fx-transition: opacity 0.3s ease;
+}
+
+.fade-in.show {
+    -fx-opacity: 1;
+}
+
+.slide-in {
+    -fx-translate-x: -20;
+    -fx-opacity: 0;
+    -fx-transition: all 0.3s ease;
+}
+
+.slide-in.show {
+    -fx-translate-x: 0;
+    -fx-opacity: 1;
+}
+
+/* ===== PREMIUM FORM STYLES ===== */
+
+/* Modern Input Fields */
+.premium-input {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12 15;
+    -fx-font-size: 14px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.02), 2, 0, 0, 1);
+}
+
+.premium-input:focused {
+    -fx-border-color: #3b82f6;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.1), 4, 0, 0, 2);
+}
+
+/* Modern ComboBox */
+.premium-combo {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12 15;
+    -fx-font-size: 14px;
+}
+
+.premium-combo .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.premium-combo .arrow {
+    -fx-background-color: #64748b;
+}
+
+/* Modern DatePicker */
+.premium-datepicker {
+    -fx-background-color: white;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 12 15;
+}
+
+/* Form Sections */
+.form-section {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.04), 6, 0, 0, 2);
+}
+
+/* Appointment Cards */
+.appointment-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.04), 4, 0, 0, 2);
+    -fx-cursor: hand;
+}
+
+.appointment-card:hover {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #cbd5e1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 6, 0, 0, 3);
+}
+
+.appointment-card-expanded {
+    -fx-background-color: #f0f9ff;
+    -fx-border-color: #3b82f6;
+}
+
+/* Status Badges */
+.status-badge {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 8;
+    -fx-background-radius: 10;
+}
+
+.status-confirmed {
+    -fx-background-color: #d1fae5;
+    -fx-text-fill: #065f46;
+}
+
+.status-pending {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #92400e;
+}
+
+.status-cancelled {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #991b1b;
+}
+
+/* Action Buttons */
+.premium-form-btn {
+    -fx-background-color: linear-gradient(to right, #3b82f6, #1d4ed8);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 12 24;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.3), 6, 0, 0, 2);
+}
+
+.premium-form-btn:hover {
+    -fx-background-color: linear-gradient(to right, #2563eb, #1e40af);
+}
+
+.premium-form-btn-secondary {
+    -fx-background-color: transparent;
+    -fx-text-fill: #64748b;
+    -fx-border-color: #cbd5e1;
+    -fx-border-radius: 8;
+    -fx-padding: 12 24;
+    -fx-cursor: hand;
+}
+
+.premium-form-btn-secondary:hover {
+    -fx-background-color: #f8fafc;
+    -fx-text-fill: #374151;
+}
+
+/* ===== CREATIVE PROFILE STYLES - FIXED ===== */
+
+/* Glass morphism effect (simplified for JavaFX) */
+.glass-card {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 20, 0, 0, 8);
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-border-width: 1;
+}
+
+/* Profile card hover animations */
+.profile-card {
+    -fx-cursor: hand;
+}
+
+.profile-card:hover {
+    -fx-translate-y: -5;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.25), 25, 0, 0, 12);
+}
+
+/* Gradient card backgrounds (simplified) */
+.card-personal {
+    -fx-background-color: linear-gradient(to bottom right, #667eea, #764ba2);
+}
+
+.card-contact {
+    -fx-background-color: linear-gradient(to bottom right, #f093fb, #f5576c);
+}
+
+.card-health {
+    -fx-background-color: linear-gradient(to bottom right, #4facfe, #00f2fe);
+}
+
+/* Photo card specific */
+.profile-card:first-child {
+    -fx-background-color: linear-gradient(to bottom right, #a8edea, #fed6e3);
+}
+
+/* Quick actions */
+.quick-actions-card {
+    -fx-background-color: rgba(255,255,255,0.95);
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5);
+}
+
+/* Glass buttons */
+.glass-btn {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-text-fill: white;
+    -fx-background-radius: 20;
+    -fx-padding: 10 20;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-border-width: 1;
+}
+
+.glass-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.3);
+}
+
+/* ===== PROFILE CARD STYLES ===== */
+.profile-card {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 15, 0, 0, 5);
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+} /* ← THIS BRACE WAS MISSING */
+
+.identity-card {
+    -fx-background-color: linear-gradient(to bottom right, #f0f9ff, #e0f2fe);
+    -fx-border-color: #bae6fd;
+}
+
+.contact-card {
+    -fx-background-color: linear-gradient(to bottom right, #f0fdf4, #dcfce7);
+    -fx-border-color: #bbf7d0;
+}
+
+.actions-card {
+    -fx-background-color: linear-gradient(to bottom right, #fef7ff, #f3e8ff);
+    -fx-border-color: #e9d5ff;
+}
+
+/* Card Action Buttons */
+.card-action-btn {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-background-radius: 15;
+    -fx-padding: 8 16;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.card-primary-btn {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 12 24;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.card-secondary-btn {
+    -fx-background-color: #64748b;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 12 24;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.edit-card {
+    -fx-background-color: #fff7ed;
+    -fx-border-color: #fed7aa;
+}
+
+
+/* Profile Action Buttons */
+.card-primary-btn {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 10 20;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+}
+
+.card-primary-btn:hover {
+    -fx-background-color: #2563eb;
+}
+
+.card-secondary-btn {
+    -fx-background-color: #64748b;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 10 20;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+}
+
+.card-secondary-btn:hover {
+    -fx-background-color: #475569;
+}
+
+/* Profile Message Styles */
+.premium-profile-message {
+    -fx-text-fill: #059669;
+    -fx-font-size: 13px;
+    -fx-font-weight: 500;
+    -fx-padding: 8 0;
+}
+
+.info-message {
+    -fx-text-fill: #0369a1;
+    -fx-background-color: #f0f9ff;
+    -fx-background-radius: 8;
+    -fx-padding: 10 15;
+    -fx-border-color: #bae6fd;
+    -fx-border-radius: 8;
+}
+
+.success-message {
+    -fx-text-fill: #059669;
+    -fx-background-color: #f0fdf4;
+    -fx-background-radius: 8;
+    -fx-padding: 10 15;
+    -fx-border-color: #bbf7d0;
+    -fx-border-radius: 8;
+}
+/* Add this to fix the missing brace in your CSS */
+.profile-card {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 15, 0, 0, 5);
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+}
+
+/* Additional profile-specific styles */
+.identity-card {
+    -fx-background-color: linear-gradient(to bottom right, #f0f9ff, #e0f2fe);
+    -fx-border-color: #bae6fd;
+}
+
+.contact-card {
+    -fx-background-color: linear-gradient(to bottom right, #f0fdf4, #dcfce7);
+    -fx-border-color: #bbf7d0;
+}
+
+/* Perfect Circular Image Styling */
+.circular-image {
+    -fx-background-radius: 50;
+    -fx-border-radius: 50;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
+}
+
+/* Ensure no clipping issues */
+.image-view-container {
+    -fx-alignment: center;
+    -fx-padding: 0;
+}
+
+/* NUCLEAR OPTION: Force circular image */
+.circular-image-fixed {
+    -fx-background-radius: 50%;
+    -fx-border-radius: 50%;
+    -fx-background-color: transparent;
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 8, 0, 0, 3);
+    -fx-shape: "M 50,50 m -50,0 a 50,50 0 1,0 100,0 a 50,50 0 1,0 -100,0";
+}
+
+.circular-image-fixed .image-view {
+    -fx-background-radius: 50;
+    -fx-border-radius: 50;
+    -fx-shape: "M 50,50 m -50,0 a 50,50 0 1,0 100,0 a 50,50 0 1,0 -100,0";
+}
+
+/* Force the image to respect circular bounds */
+.circular-container-fixed {
+    -fx-pref-width: 104px;
+    -fx-pref-height: 104px;
+    -fx-background-color: transparent;
+    -fx-alignment: center;
+}
+
+/* Add this to your PatientDashboard.css */
+.circular-image-fix {
+    -fx-background-radius: 50%;
+    -fx-border-radius: 50%;
+    -fx-background-color: transparent;
+}
+
+.circular-image-fix .image-view {
+    -fx-background-radius: 50;
+    -fx-border-radius: 50;
+}
+
+/* ===== GUARANTEED CIRCULAR IMAGE FIXES ===== */
+
+/* Main profile image container */
+.profile-image-fixed {
+    -fx-alignment: center;
+    -fx-padding: 0;
+    -fx-background-color: transparent;
+}
+
+/* Circular image styling */
+.circular-image-perfect {
+    -fx-background-radius: 50%;
+    -fx-border-radius: 50%;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 8, 0, 0, 2);
+    -fx-background-color: transparent;
+}
+
+/* Nuclear option - StackPane with Circle clip */
+.circular-stackpane {
+    -fx-alignment: center;
+    -fx-padding: 0;
+}
+
+.premium-card {
+    -fx-background-color: #ffffff; /* White background */
+    -fx-background-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 10, 0, 0, 5); /* Subtle shadow */
+}
+
+.circular-image-perfect {
+    /* No longer strictly needed with the FXML changes, but useful for general image styling */
+}
+
+/* Style for the update button */
+.premium-outline-btn {
+    -fx-background-color: transparent;
+    -fx-border-color: #6366f1; /* A nice purple/blue border */
+    -fx-border-radius: 5;
+    -fx-border-width: 1;
+    -fx-text-fill: #6366f1;
+    -fx-font-weight: bold;
+    -fx-padding: 8 15 8 15;
+    -fx-cursor: hand;
+}
+
+.premium-outline-btn:hover {
+    -fx-background-color: #6366f1;
+    -fx-text-fill: #ffffff;
+}
+
+/* ===== LOGOUT BUTTON STYLES ===== */
+
+/* Default logout button style */
+.logout-btn {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+    -fx-padding: 8 12;
+}
+
+.logout-btn:hover {
+    -fx-background-color: #b91c1c;
+    -fx-effect: dropshadow(gaussian, rgba(220, 38, 38, 0.3), 10, 0, 0, 3);
+}
+
+.logout-btn:pressed {
+    -fx-background-color: #991b1b;
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+/* Alternative: Red outline style */
+.logout-btn-outline {
+    -fx-background-color: transparent;
+    -fx-text-fill: #dc2626;
+    -fx-border-color: #dc2626;
+    -fx-border-width: 2;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 6 10;
+}
+
+.logout-btn-outline:hover {
+    -fx-background-color: #fef2f2;
+    -fx-text-fill: #b91c1c;
+    -fx-border-color: #b91c1c;
+}
+
+/* If you want to keep the same style but just change color */
+.premium-action-btn-wide.logout {
+    -fx-background-color: #dc2626;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+.premium-action-btn-wide.logout:hover {
+    -fx-background-color: #b91c1c;
+}
+
+/* === CANCEL APPOINTMENT BUTTON STYLES === */
+.cancel-btn {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+    -fx-padding: 8 16;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.3), 6, 0, 0, 2);
+}
+
+.cancel-btn:hover {
+    -fx-background-color: #dc2626;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.4), 8, 0, 0, 3);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.cancel-btn:pressed {
+    -fx-background-color: #b91c1c;
+    -fx-effect: dropshadow(gaussian, rgba(239, 68, 68, 0.2), 4, 0, 0, 1);
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+.cancel-btn:disabled {
+    -fx-background-color: #9ca3af;
+    -fx-text-fill: #d1d5db;
+    -fx-effect: none;
+    -fx-cursor: default;
+}
+
+/* === CANCEL DIALOG STYLES === */
+.appointment-radio {
+    -fx-padding: 12;
+    -fx-border-color: #e5e7eb;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-background-color: #f9fafb;
+}
+
+.appointment-radio:selected {
+    -fx-background-color: #fef2f2;
+    -fx-border-color: #fecaca;
+}
+
+.appointment-date {
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+    -fx-font-size: 14px;
+}
+
+.appointment-details {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+}
+
+/* === APPOINTMENT FILTER BUTTON === */
+.filter-btn {
+    -fx-background-color: #6b7280;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 12;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+}
+
+.filter-btn:hover {
+    -fx-background-color: #4b5563;
+}
+
+.filter-btn:active {
+    -fx-background-color: #374151;
+}
+
+.filter-btn.active {
+    -fx-background-color: #3b82f6;
+}
+
+.filter-btn.active:hover {
+    -fx-background-color: #2563eb;
+}
+/* === APPOINTMENT FILTER BUTTON STATES === */
+.filter-btn {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 12;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+}
+
+.hide-btn {
+    -fx-background-color: #6b7280;
+    -fx-text-fill: white;
+}
+
+.hide-btn:hover {
+    -fx-background-color: #4b5563;
+}
+
+.show-btn {
+    -fx-background-color: #3b82f6;
+    -fx-text-fill: white;
+}
+
+.show-btn:hover {
+    -fx-background-color: #2563eb;
+}
+
+.filter-btn:active {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}

@@ -1,0 +1,4296 @@
+/* Doctor Dashboard CSS - Fixed Version */
+
+/* ===== NUCLEAR CSS RESET FOR BLUE COLOR ISSUE ===== */
+.root {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.button, .toggle-button, .menu-button {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
+
+.button:focused, .toggle-button:focused, .menu-button:focused {
+    -fx-background-color: inherit;
+    -fx-border-color: inherit;
+}
+
+/* ===== CLEAN LIGHT/DARK THEME SYSTEM ===== */
+
+/* LIGHT THEME */
+.theme-light {
+    -fx-background-color: #f8fafc;
+}
+
+.theme-light .main-content,
+.theme-light .content-container,
+.theme-light .main-scroll,
+.theme-light .glass-dashboard,
+.theme-light .glass-content-container,
+.theme-light .glass-scroll-pane {
+    -fx-background-color: #f8fafc;
+}
+
+.theme-light .section-card,
+.theme-light .stats-card,
+.theme-light .appointment-card,
+.theme-light .modern-appointment-card,
+.theme-light .modern-patient-card,
+.theme-light .modern-info-card,
+.theme-light .glass-card,
+.theme-light .glass-panel {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+}
+
+.theme-light .section-header,
+.theme-light .section-header-large,
+.theme-light .doctor-welcome-main,
+.theme-light .patient-name,
+.theme-light .patient-name-medium,
+.theme-light .patient-name-card,
+.theme-light .card-header,
+.theme-light .modal-title-main,
+.theme-light .stats-card-value,
+.theme-light .info-value,
+.theme-light .list-patient-name {
+    -fx-text-fill: #1e293b !important;
+}
+
+.theme-light .doctor-welcome-sub,
+.theme-light .section-subtitle,
+.theme-light .patient-details,
+.theme-light .patient-details-small,
+.theme-light .patient-details-card,
+.theme-light .stats-card-label,
+.theme-light .info-label,
+.theme-light .appointment-detail,
+.theme-light .list-patient-details,
+.theme-light .list-appointment-department,
+.theme-light .list-reason {
+    -fx-text-fill: #64748b !important;
+}
+
+/* DARK THEME */
+.theme-dark {
+    -fx-background-color: #0f172a;
+}
+
+.theme-dark .main-content,
+.theme-dark .content-container,
+.theme-dark .main-scroll,
+.theme-dark .glass-dashboard,
+.theme-dark .glass-content-container,
+.theme-dark .glass-scroll-pane {
+    -fx-background-color: #0f172a;
+}
+
+.theme-dark .section-card,
+.theme-dark .stats-card,
+.theme-dark .appointment-card,
+.theme-dark .modern-appointment-card,
+.theme-dark .modern-patient-card,
+.theme-dark .modern-info-card,
+.theme-dark .glass-card,
+.theme-dark .glass-panel,
+.theme-dark .modern-list-item {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #475569;
+}
+
+.theme-dark .section-header,
+.theme-dark .section-header-large,
+.theme-dark .doctor-welcome-main,
+.theme-dark .patient-name,
+.theme-dark .patient-name-medium,
+.theme-dark .patient-name-card,
+.theme-dark .card-header,
+.theme-dark .modal-title-main,
+.theme-dark .stats-card-value,
+.theme-dark .info-value,
+.theme-dark .list-patient-name,
+.theme-dark .glass-card-title,
+.theme-dark .glass-card-metric,
+.theme-dark .panel-title {
+    -fx-text-fill: #f1f5f9 !important;
+}
+
+.theme-dark .doctor-welcome-sub,
+.theme-dark .section-subtitle,
+.theme-dark .patient-details,
+.theme-dark .patient-details-small,
+.theme-dark .patient-details-card,
+.theme-dark .stats-card-label,
+.theme-dark .info-label,
+.theme-dark .appointment-detail,
+.theme-dark .list-patient-details,
+.theme-dark .list-appointment-department,
+.theme-dark .list-reason,
+.theme-dark .trend-text,
+.theme-dark .glass-sync-text {
+    -fx-text-fill: #94a3b8 !important;
+}
+
+/* Fix for urgent/completed numbers in dark theme */
+.theme-dark .stats-card-value.urgent {
+    -fx-text-fill: #f87171 !important;
+}
+
+.theme-dark .stats-card-value.completed {
+    -fx-text-fill: #34d399 !important;
+}
+
+.theme-dark .stats-card-value.confirmed {
+    -fx-text-fill: #60a5fa !important;
+}
+
+.theme-dark .stats-card-value.pending {
+    -fx-text-fill: #fbbf24 !important;
+}
+
+/* Glass dashboard text colors */
+.theme-dark .glass-main-title,
+.theme-dark .glass-subtitle,
+.theme-dark .legend-text {
+    -fx-text-fill: white !important;
+}
+
+/* Search fields in dark theme */
+.theme-dark .doctor-search-field,
+.theme-dark .modern-search-field,
+.theme-dark .glass-search-field {
+    -fx-background-color: rgba(30, 41, 59, 0.6);
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: #94a3b8;
+    -fx-border-color: #475569;
+}
+
+.theme-dark .doctor-search-field:focused,
+.theme-dark .modern-search-field:focused,
+.theme-dark .glass-search-field:focused {
+    -fx-border-color: #60a5fa;
+    -fx-background-color: rgba(30, 41, 59, 0.8);
+}
+/* ===== TOP NAVIGATION BAR ===== */
+.doctor-top-bar {
+    -fx-background-color: linear-gradient(to right, #1e40af, #1e3a8a);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 8, 0, 0, 2);
+}
+
+.doctor-brand {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.doctor-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: rgba(255,255,255,0.9);
+}
+
+.hamburger-btn {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 12;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+}
+
+.hamburger-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.3);
+}
+
+.doctor-search-field {
+    -fx-background-color: rgba(255,255,255,0.15);
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: rgba(255,255,255,0.7);
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 8 15;
+    -fx-font-size: 13px;
+}
+
+.doctor-notification-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-padding: 8 12;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-cursor: hand;
+}
+
+.doctor-notification-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.2);
+}
+
+.theme-toggle-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-padding: 8 12;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-cursor: hand;
+}
+
+.theme-toggle-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.2);
+}
+
+.doctor-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.doctor-specialty {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.8);
+}
+
+.notification-badge {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 2 6;
+    -fx-background-radius: 10;
+}
+
+/* ===== MODERN SIDEBAR ===== */
+.sidebar {
+    -fx-background-color: linear-gradient(to bottom, #1e293b, #0f172a);
+    -fx-pref-width: 250px;
+    -fx-max-width: 250px;
+    -fx-padding: 0;
+    -fx-spacing: 0;
+    
+    -fx-translate-x: -250;
+    -fx-background-radius: 0 12 12 0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 12, 0, 0, 0);
+}
+
+.sidebar.visible {
+    -fx-opacity: 1;
+    -fx-translate-x: 0;
+}
+
+.sidebar-header {
+    -fx-padding: 25 20;
+    -fx-border-color: rgba(255,255,255,0.1);
+    -fx-border-width: 0 0 1 0;
+}
+
+.sidebar-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f1f5f9;
+}
+
+.sidebar-nav {
+    -fx-padding: 10 0;
+}
+
+.sidebar-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 15px;
+    -fx-font-weight: 600;
+    -fx-padding: 14 20;
+    -fx-border-width: 0;
+    -fx-alignment: CENTER_LEFT;
+    -fx-cursor: hand;
+    -fx-pref-width: 250px;
+    -fx-transition: all 0.3s ease;
+}
+
+.sidebar-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-text-fill: #fff;
+}
+
+.sidebar-btn:pressed {
+    -fx-background-color: rgba(255,255,255,0.2);
+}
+
+.sidebar-btn.logout {
+    -fx-text-fill: #f87171;
+}
+
+/* ===== MAIN CONTENT STYLES ===== */
+.main-content {
+    -fx-background-color: transparent;
+}
+
+.main-scroll {
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.content-container {
+    -fx-padding: 25;
+    -fx-spacing: 25;
+    -fx-background-color: transparent;
+}
+
+.welcome-section {
+    -fx-spacing: 15;
+}
+
+.doctor-welcome-main {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.doctor-welcome-sub {
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748b;
+}
+
+.doctor-date-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #475569;
+}
+
+.stats-container {
+    -fx-spacing: 15;
+}
+
+.stats-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-padding: 20;
+    -fx-pref-width: 200;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.04), 6, 0, 0, 3);
+}
+
+.stats-card-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #64748b;
+}
+
+.stats-card-value {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.stats-card-value.urgent {
+    -fx-text-fill: #ef4444;
+}
+
+.stats-card-value.completed {
+    -fx-text-fill: #10b981;
+}
+
+.stats-card-subtext {
+    -fx-font-size: 11px;
+    -fx-text-fill: #94a3b8;
+}
+
+/* ===== SECTION CARDS ===== */
+.section-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: #e2e8f0;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 8, 0, 0, 4);
+}
+
+/* ===== STATS CARD TEXT BASE STYLES ===== */
+.stats-card-value {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    /* Text color handled by themes above */
+}
+
+.stats-card-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #64748b;
+}
+
+.stats-card-subtext {
+    -fx-font-size: 11px;
+    -fx-text-fill: #94a3b8;
+}
+
+.section-header {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.alert-card {
+    -fx-border-color: #fecaca;
+}
+
+.alert-count {
+    -fx-font-size: 12px;
+    -fx-text-fill: #dc2626;
+    -fx-font-weight: 600;
+    -fx-padding: 4 8;
+    -fx-background-color: rgba(220,38,38,0.1);
+    -fx-background-radius: 8;
+}
+
+/* ===== CAROUSEL STYLES ===== */
+.carousel-scroll {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 5 0;
+}
+
+.appointments-container {
+    -fx-spacing: 15;
+    -fx-padding: 5 0;
+}
+
+/* ===== BOTTOM SECTION ===== */
+.bottom-section {
+    -fx-spacing: 20;
+}
+
+.patients-container {
+    -fx-spacing: 8;
+}
+
+.actions-container {
+    -fx-spacing: 10;
+}
+
+.alerts-container {
+    -fx-spacing: 8;
+}
+
+/* ===== QUICK ACTION BUTTONS ===== */
+.quick-action-btn {
+    -fx-background-color: #f8fafc;
+    -fx-text-fill: #475569;
+    -fx-font-weight: 600;
+    -fx-font-size: 13px;
+    -fx-padding: 12 16;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #e2e8f0;
+    -fx-cursor: hand;
+    -fx-alignment: CENTER_LEFT;
+}
+
+.quick-action-btn:hover {
+    -fx-background-color: #e0f2fe;
+    -fx-text-fill: #0369a1;
+    -fx-border-color: #7dd3fc;
+}
+
+.outline-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #475569;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-padding: 6 12;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.outline-btn:hover {
+    -fx-background-color: #f8fafc;
+}
+
+/* ===== APPOINTMENT CARDS ===== */
+.appointment-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-padding: 15;
+    -fx-pref-width: 280;
+    -fx-pref-height: 160;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 4, 0, 0, 2);
+}
+
+.patient-name {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.appointment-time {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748b;
+}
+
+.complaint-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #475569;
+}
+
+.view-appointment-btn {
+    -fx-background-color: #1e40af;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-padding: 6 12;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.consult-appointment-btn {
+    -fx-background-color: #10b981;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-padding: 6 12;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.see-more-card {
+    -fx-background-color: transparent;
+    -fx-text-fill: #64748b;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 2;
+    -fx-border-style: dashed;
+    -fx-border-radius: 12;
+    -fx-padding: 20;
+    -fx-cursor: hand;
+    -fx-min-width: 120;
+    -fx-min-height: 120;
+}
+
+/* ===== TODAY'S PATIENT CARDS ===== */
+.todays-patient-card {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #e2e8f0;
+    -fx-padding: 10;
+}
+
+.patient-name-small {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #1e293b;
+}
+
+.patient-details {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748b;
+}
+
+/* ===== ALERT ITEMS ===== */
+.alert-item {
+    -fx-background-color: #fef2f2;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #fecaca;
+    -fx-padding: 8;
+}
+
+.alert-type {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #dc2626;
+}
+
+.alert-message {
+    -fx-font-size: 11px;
+    -fx-text-fill: #991b1b;
+}
+
+/* ===== EMPTY STATES ===== */
+.empty-state {
+    -fx-text-fill: #64748b;
+    -fx-font-style: italic;
+    -fx-padding: 20;
+    -fx-alignment: center;
+}
+
+.patient-info {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748b;
+    -fx-font-style: italic;
+}
+
+
+/* ===== MODERN DASHBOARD POLISH ===== */
+
+/* Subtle global shadow + rounded layout */
+.main-content {
+    -fx-background-radius: 20 0 0 0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 12, 0, 0, 4);
+}
+
+/* Glassy section cards */
+.section-card {
+    -fx-background-color: rgba(255,255,255,0.7);
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: rgba(255,255,255,0.4);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 6, 0, 0, 4);
+    
+}
+
+/* Animated hover for quick action buttons */
+.quick-action-btn:hover {
+    -fx-background-color: linear-gradient(to right, #3b82f6, #60a5fa);
+    -fx-text-fill: white;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+/* Stats card glow */
+.stats-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.3), 12, 0, 0, 5);
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+    -fx-cursor: hand;
+}
+
+/* Smooth transition for section hover */
+.section-card, .stats-card, .quick-action-btn {
+    -fx-transition: all 0.3s ease;
+}
+
+/* ===== MODERN VIEW STYLES ===== */
+
+/* View Containers */
+.main-content {
+    -fx-background-color: transparent;
+}
+
+/* Modern Back Button */
+.modern-back-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #475569;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 8 16;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.modern-back-btn:hover {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #94a3b8;
+}
+
+/* Section Headers */
+.section-header-large {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.section-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748b;
+}
+
+/* Modern Filter Components */
+.modern-filter-combo {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-padding: 8 12;
+    -fx-font-size: 13px;
+}
+
+.modern-datepicker {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-padding: 8 12;
+}
+
+.modern-search-field {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 8;
+    -fx-padding: 8 12;
+    -fx-font-size: 13px;
+}
+
+/* Filter Chips */
+.filter-section-label {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #64748b;
+}
+
+.filter-chip {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #475569;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 20;
+    -fx-padding: 6 12;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.filter-chip:hover {
+    -fx-background-color: #e2e8f0;
+}
+
+.filter-chip.active {
+    -fx-background-color: #1e40af;
+    -fx-text-fill: white;
+    -fx-border-color: #1e40af;
+}
+
+.filter-chip.urgent {
+    -fx-background-color: #fef2f2;
+    -fx-text-fill: #dc2626;
+    -fx-border-color: #fecaca;
+}
+
+.filter-chip.urgent:hover {
+    -fx-background-color: #fecaca;
+}
+
+/* ===== MODERN GRID CONTAINERS ===== */
+
+.modern-grid-container {
+    -fx-background-color: transparent;
+}
+
+.modern-flow-pane {
+    -fx-background-color: transparent;
+}
+
+/* ===== MODERN APPOINTMENT CARDS ===== */
+
+.modern-appointment-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: #e2e8f0;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 12, 0, 0, 4);
+    -fx-padding: 20;
+}
+
+.modern-appointment-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.15), 15, 0, 0, 6);
+    -fx-border-color: #3b82f6;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+.patient-initials-small {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.patient-name-medium {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.patient-details-small {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+}
+
+.status-badge-small {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 8;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+}
+
+.status-badge-small.confirmed {
+    -fx-background-color: #10b981;
+}
+
+.status-badge-small.pending {
+    -fx-background-color: #f59e0b;
+}
+
+.status-badge-small.completed {
+    -fx-background-color: #3b82f6;
+}
+
+.status-badge-small.cancelled {
+    -fx-background-color: #ef4444;
+}
+
+.status-badge-small.urgent {
+    -fx-background-color: #dc2626;
+}
+
+.appointment-time-medium {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #1e40af;
+}
+
+.appointment-detail {
+    -fx-font-size: 13px;
+    -fx-text-fill: #475569;
+}
+
+.modern-card-btn {
+    -fx-background-color: #f8fafc;
+    -fx-text-fill: #475569;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 8 16;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.modern-card-btn:hover {
+    -fx-background-color: #e2e8f0;
+}
+
+.modern-card-btn-primary {
+    -fx-background-color: #1e40af;
+    -fx-text-fill: white;
+    -fx-border-color: #1e40af;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 8 16;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.modern-card-btn-primary:hover {
+    -fx-background-color: #1e3a8a;
+}
+
+/* ===== MODERN PATIENT CARDS ===== */
+
+.modern-patient-card {
+    -fx-background-color: white;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: #f1f5f9;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.06), 15, 0, 0, 5);
+    -fx-padding: 25;
+}
+
+.modern-patient-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.12), 20, 0, 0, 8);
+    -fx-border-color: #dbeafe;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+.patient-initials-large {
+    -fx-text-fill: white;
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+}
+
+.patient-name-card {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.patient-details-card {
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748b;
+}
+
+.patient-blood-type {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #dc2626;
+}
+
+.stat-icon {
+    -fx-font-size: 14px;
+}
+
+.stat-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: #475569;
+}
+
+.modern-patient-btn {
+    -fx-background-color: #f8fafc;
+    -fx-text-fill: #475569;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 8 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.modern-patient-btn:hover {
+    -fx-background-color: #e2e8f0;
+}
+
+.modern-patient-btn-primary {
+    -fx-background-color: #10b981;
+    -fx-text-fill: white;
+    -fx-border-color: #10b981;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 8 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.modern-patient-btn-primary:hover {
+    -fx-background-color: #059669;
+}
+
+/* ===== MODERN MODAL STYLES ===== */
+
+.modal-overlay {
+    -fx-background-color: rgba(15, 23, 42, 0.7);
+}
+
+.modern-modal-container {
+    -fx-background-color: white;
+    -fx-background-radius: 24;
+    -fx-border-radius: 24;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.25), 30, 0, 0, 10);
+}
+
+.modern-modal-header {
+    -fx-background-color: linear-gradient(to right, #f8fafc, #ffffff);
+    -fx-border-color: #f1f5f9;
+    -fx-border-width: 0 0 1 0;
+    -fx-background-radius: 24 24 0 0;
+}
+
+.modal-title-main {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.modal-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #64748b;
+}
+
+.modern-close-btn {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #64748b;
+    -fx-background-radius: 10;
+    -fx-padding: 8 12;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-min-width: 36;
+    -fx-min-height: 36;
+}
+
+.modern-close-btn:hover {
+    -fx-background-color: #fecaca;
+    -fx-text-fill: #dc2626;
+}
+
+/* ===== MODERN PROFILE CARD ===== */
+
+.modern-profile-card {
+    -fx-background-color: linear-gradient(to bottom right, #667eea, #764ba2);
+
+    -fx-background-radius: 20;
+    -fx-padding: 30;
+    -fx-effect: dropshadow(three-pass-box, rgba(102, 126, 234, 0.3), 20, 0, 0, 8);
+}
+
+.patient-initials {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.patient-name-large {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.patient-details {
+    -fx-font-size: 16px;
+    -fx-text-fill: rgba(255,255,255,0.9);
+}
+
+.detail-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.8);
+    -fx-font-weight: 600;
+}
+
+.detail-value {
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+    -fx-font-weight: 600;
+}
+
+/* ===== MODERN INFO CARDS ===== */
+
+.modern-info-card {
+    -fx-background-color: white;
+    -fx-background-radius: 16;
+    -fx-border-radius: 16;
+    -fx-border-color: #f1f5f9;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 10, 0, 0, 3);
+}
+
+.modern-info-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 15, 0, 0, 5);
+}
+
+.card-header {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.info-label {
+    -fx-font-size: 13px;
+    -fx-text-fill: #64748b;
+    -fx-font-weight: 600;
+}
+
+.info-value {
+    -fx-font-size: 15px;
+    -fx-text-fill: #1e293b;
+    -fx-font-weight: 600;
+}
+
+/* ===== VITAL SIGNS STYLES ===== */
+
+.vital-icon {
+    -fx-font-size: 24px;
+}
+
+.vital-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+    -fx-font-weight: 600;
+}
+
+.vital-value {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+.vital-value.normal {
+    -fx-text-fill: #10b981;
+}
+
+.vital-value.warning {
+    -fx-text-fill: #f59e0b;
+}
+
+.vital-value.critical {
+    -fx-text-fill: #ef4444;
+}
+
+/* ===== MODERN TEXTAREA ===== */
+
+.modern-textarea {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 15;
+    -fx-font-size: 14px;
+    -fx-font-family: "Segoe UI", system;
+}
+
+.modern-textarea:focused {
+    -fx-border-color: #3b82f6;
+    -fx-background-color: white;
+}
+
+/* ===== MODERN BUTTON STYLES ===== */
+
+.modern-primary-btn {
+    -fx-background-color: linear-gradient(to right, #1e40af, #3b82f6);
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 12 20;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.3), 8, 0, 0, 3);
+}
+
+.modern-primary-btn:hover {
+    -fx-background-color: linear-gradient(to right, #1e3a8a, #1e40af);
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.4), 10, 0, 0, 4);
+}
+
+.modern-secondary-btn {
+    -fx-background-color: #10b981;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 12 20;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(16,185,129,0.3), 8, 0, 0, 3);
+}
+
+.modern-secondary-btn:hover {
+    -fx-background-color: #059669;
+    -fx-effect: dropshadow(three-pass-box, rgba(16,185,129,0.4), 10, 0, 0, 4);
+}
+
+.modern-outline-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #475569;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 2;
+    -fx-border-radius: 10;
+    -fx-padding: 10 18;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.modern-outline-btn:hover {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #94a3b8;
+}
+
+/* ===== STATUS BADGES ===== */
+
+.status-badge {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 6 12;
+    -fx-background-radius: 12;
+    -fx-text-fill: white;
+}
+
+.status-badge.confirmed {
+    -fx-background-color: #10b981;
+}
+
+.status-badge.pending {
+    -fx-background-color: #f59e0b;
+}
+
+.status-badge.completed {
+    -fx-background-color: #3b82f6;
+}
+
+.status-badge.cancelled {
+    -fx-background-color: #ef4444;
+}
+
+.status-badge.urgent {
+    -fx-background-color: #dc2626;
+}
+
+/* ===== SUCCESS & OUTLINE BUTTONS ===== */
+
+.success-btn {
+    -fx-background-color: #10b981;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-padding: 10 20;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.success-btn:hover {
+    -fx-background-color: #059669;
+}
+
+.outline-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #475569;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+    -fx-padding: 8 16;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.outline-btn:hover {
+    -fx-background-color: #f8fafc;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+
+@media (max-width: 1200px) {
+    .modern-patient-card {
+        -fx-pref-width: 250px;
+        -fx-pref-height: 300px;
+    }
+    
+    .modern-appointment-card {
+        -fx-pref-width: 350px;
+    }
+}
+
+/* ===== SMOOTH TRANSITIONS ===== */
+
+.modern-patient-card, .modern-appointment-card, .modern-info-card {
+    -fx-transition: all 0.3s ease;
+}
+
+.modern-primary-btn, .modern-secondary-btn, .modern-outline-btn {
+    -fx-transition: all 0.2s ease;
+}
+
+/* ===== GLASS MORPHISM EFFECTS ===== */
+
+.glass-effect {
+    -fx-background-color: rgba(255, 255, 255, 0.25);
+    -fx-border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ===== MODERN SCROLL BAR STYLING ===== */
+
+.scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar:vertical .track {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 0;
+}
+
+.scroll-bar:vertical .thumb {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #94a3b8;
+}
+
+.patient-avatar {
+    -fx-alignment: center;
+}
+
+.patient-initials-small {
+    -fx-font-weight: bold;
+    -fx-font-size: 12px;
+}
+
+.patient-initials-large {
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+}
+
+/* ===== PROFILE IMAGE FIXES ===== */
+
+/* Remove any conflicting styles from the image view */
+#imgModalPatientPhoto {
+    -fx-background-radius: 0;
+    -fx-border-radius: 0;
+    -fx-background-color: transparent;
+}
+
+/* Ensure the photo container is properly circular */
+#photoContainer {
+    -fx-background-radius: 50;
+    -fx-border-radius: 50;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
+}
+
+/* Patient initials styling */
+.patient-initials {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.patient-initials-small {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+.patient-initials-large {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* Avatar container styling */
+.avatar-container {
+    -fx-alignment: center;
+}
+
+/* ===== SMALL AVATAR STYLES ===== */
+
+.patient-initials-small {
+    -fx-text-fill: white;
+    -fx-font-size: 10px; /* Smaller for 40px containers */
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+}
+
+/* Ensure small avatar containers are properly sized */
+.appointment-card .stack-pane {
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-pref-width: 40px;
+    -fx-pref-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+}
+
+/* Style for the appointment card avatars */
+.appointment-card .image-view {
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+}
+/* ===== NETFLIX-STYLE CAROUSEL ===== */
+
+.carousel-container {
+    -fx-padding: 10 0 0 0;
+}
+
+.carousel-wrapper {
+    -fx-alignment: CENTER;
+}
+
+.carousel-nav-btn {
+    -fx-background-color: rgba(0,0,0,0.5);
+    -fx-background-radius: 20;
+    -fx-min-width: 40px;
+    -fx-min-height: 40px;
+    -fx-max-width: 40px;
+    -fx-max-height: 40px;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0, 0, 2);
+}
+
+.carousel-nav-btn:hover {
+    -fx-background-color: rgba(0,0,0,0.7);
+}
+
+.nav-arrow {
+    -fx-text-fill: white;
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+.netflix-carousel {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 5 0;
+    -fx-pref-width: 800px; /* Adjust based on your layout */
+}
+
+.netflix-carousel .viewport {
+    -fx-background-color: transparent;
+}
+
+.appointments-carousel {
+    -fx-spacing: 15;
+    -fx-padding: 5 10;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Netflix-style See More Card */
+.see-more-card {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-background-radius: 12;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 2;
+    -fx-border-style: dashed;
+    -fx-border-radius: 12;
+    -fx-padding: 20;
+    -fx-cursor: hand;
+    -fx-pref-width: 120px;  /* Smaller size */
+    -fx-pref-height: 120px; /* Smaller size */
+    -fx-alignment: CENTER;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 4, 0, 0, 2);
+}
+
+.see-more-card:hover {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-border-color: #3b82f6;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.see-more-text {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+}
+
+.see-more-card:hover .see-more-text {
+    -fx-text-fill: #3b82f6;
+}
+
+/* Carousel Indicators */
+.carousel-indicators {
+    -fx-spacing: 8;
+    -fx-padding: 10 0 0 0;
+}
+
+.carousel-indicator {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 10;
+    -fx-min-width: 8px;
+    -fx-min-height: 8px;
+    -fx-max-width: 8px;
+    -fx-max-height: 8px;
+    -fx-cursor: hand;
+}
+
+.carousel-indicator.active {
+    -fx-background-color: #3b82f6;
+    -fx-min-width: 20px;
+    -fx-max-width: 20px;
+}
+
+/* Appointment Card adjustments for carousel */
+.appointment-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-padding: 15;
+    -fx-pref-width: 280px;  /* Fixed width for consistent carousel */
+    -fx-pref-height: 160px; /* Fixed height */
+    -fx-min-width: 280px;
+    -fx-min-height: 160px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 4, 0, 0, 2);
+}
+
+.appointment-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.15), 8, 0, 0, 4);
+    -fx-border-color: #3b82f6;
+    -fx-scale-x: 1.03;
+    -fx-scale-y: 1.03;
+}
+
+/* ===== NETFLIX-STYLE CAROUSEL - MULTIPLE CARDS VISIBLE ===== */
+
+.carousel-container {
+    -fx-padding: 15 0 5 0;
+}
+
+.netflix-carousel {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    /* Remove fixed width to allow natural container sizing */
+}
+
+.netflix-carousel .viewport {
+    -fx-background-color: transparent;
+}
+
+.appointments-carousel {
+    -fx-spacing: 15;
+    -fx-padding: 5 20 5 0; /* Right padding for better scroll indication */
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Appointment Card adjustments for carousel - FIXED LAYOUT */
+.appointment-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-padding: 15;
+    -fx-pref-width: 280px;  /* Fixed width for consistent sizing */
+    -fx-pref-height: 160px; /* Fixed height */
+    -fx-min-width: 280px;
+    -fx-min-height: 160px;
+    -fx-max-width: 280px;
+    -fx-max-height: 160px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 4, 0, 0, 2);
+}
+
+/* Ensure all card content stays within bounds */
+.appointment-card .button {
+    -fx-font-size: 11px;
+    -fx-padding: 6 10;
+    -fx-pref-width: 90px;
+}
+
+.appointment-card .complaint-text {
+    -fx-max-width: 240px;
+    -fx-pref-height: 40px;
+}
+
+.appointment-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.15), 8, 0, 0, 4);
+    -fx-border-color: #3b82f6;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* Netflix-style See More Card - Compact */
+.see-more-card {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-background-radius: 12;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 2;
+    -fx-border-style: dashed;
+    -fx-border-radius: 12;
+    -fx-padding: 15;
+    -fx-cursor: hand;
+    -fx-pref-width: 100px;   /* Much smaller */
+    -fx-pref-height: 160px;  /* Same height as appointment cards */
+    -fx-min-width: 100px;
+    -fx-min-height: 160px;
+    -fx-max-width: 100px;
+    -fx-max-height: 160px;
+    -fx-alignment: CENTER;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 4, 0, 0, 2);
+}
+
+.see-more-card:hover {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-border-color: #3b82f6;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.see-more-text {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-wrap-text: true;
+}
+
+.see-more-card:hover .see-more-text {
+    -fx-text-fill: #3b82f6;
+}
+
+/* Scroll bar styling for better visibility */
+.netflix-carousel .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-height: 8px;
+}
+
+.netflix-carousel .scroll-bar:horizontal .track {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 4px;
+}
+
+.netflix-carousel .scroll-bar:horizontal .thumb {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 4px;
+}
+
+.netflix-carousel .scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #94a3b8;
+}
+
+/* ===== NETFLIX-STYLE CAROUSEL - PROPER IMPLEMENTATION ===== */
+
+.carousel-container {
+    -fx-padding: 15 0 5 0;
+}
+
+.netflix-carousel {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-background: transparent;
+}
+
+.netflix-carousel .viewport {
+    -fx-background-color: transparent;
+}
+
+.appointments-carousel {
+    -fx-spacing: 15;
+    -fx-padding: 10 20 10 20;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Appointment Card - Fixed dimensions for carousel */
+.appointment-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-padding: 15;
+    -fx-pref-width: 280px;
+    -fx-pref-height: 160px;
+    -fx-min-width: 280px;
+    -fx-min-height: 160px;
+    -fx-max-width: 280px;
+    -fx-max-height: 160px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 4, 0, 0, 2);
+}
+
+/* Ensure buttons stay inside cards */
+.appointment-card .button {
+    -fx-font-size: 11px;
+    -fx-padding: 6 10;
+    -fx-pref-width: 90px;
+}
+
+.appointment-card .complaint-text {
+    -fx-max-width: 240px;
+    -fx-pref-height: 40px;
+}
+
+.appointment-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.15), 8, 0, 0, 4);
+    -fx-border-color: #3b82f6;
+    -fx-scale-x: 1.02;
+    -fx-scale-y: 1.02;
+}
+
+/* Netflix-style See More Card */
+.see-more-card {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-background-radius: 12;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 2;
+    -fx-border-style: dashed;
+    -fx-border-radius: 12;
+    -fx-padding: 15;
+    -fx-cursor: hand;
+    -fx-pref-width: 100px;
+    -fx-pref-height: 160px;
+    -fx-min-width: 100px;
+    -fx-min-height: 160px;
+    -fx-max-width: 100px;
+    -fx-max-height: 160px;
+    -fx-alignment: CENTER;
+}
+
+.see-more-card:hover {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-border-color: #3b82f6;
+}
+
+.see-more-text {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-wrap-text: true;
+}
+
+/* Scroll bar styling */
+.netflix-carousel .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-height: 8px;
+}
+
+.netflix-carousel .scroll-bar:horizontal .track {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 4px;
+}
+
+.netflix-carousel .scroll-bar:horizontal .thumb {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 4px;
+}
+
+/* Netflix-style carousel container */
+.netflix-carousel {
+    -fx-background-color: transparent;
+    -fx-padding: 10 0;
+}
+
+/* Appointment cards layout */
+.appointments-carousel {
+    -fx-spacing: 20;
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* Individual appointment cards */
+.appointment-card {
+    -fx-background-color: white;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 6, 0, 0, 3);
+    -fx-cursor: hand;
+    -fx-min-width: 260;
+    -fx-pref-width: 260;
+    -fx-max-width: 260;
+}
+
+.appointment-card:hover {
+    -fx-translate-y: -3;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 10, 0, 0, 5);
+}
+
+/* See More Card */
+.see-more-card {
+    -fx-background-color: #f3f4f6;
+    -fx-border-color: #d1d5db;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-pref-width: 160;
+    -fx-pref-height: 160;
+    -fx-alignment: center;
+    -fx-cursor: hand;
+}
+
+.see-more-card:hover {
+    -fx-background-color: #e0e7ff;
+}
+
+.see-more-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: #475569;
+    -fx-text-alignment: center;
+}
+
+/* ensure appointment-card contents flow nicely */
+.appointment-card {
+    -fx-background-color: white;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 12;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 6, 0, 0, 3);
+    -fx-cursor: hand;
+    -fx-min-width: 240;
+    -fx-pref-width: 260;
+    -fx-max-width: 320;
+    -fx-alignment: top-left;
+}
+
+/* complaint text wrap */
+.complaint-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: #334155;
+}
+
+/* action buttons take full available width */
+.view-appointment-btn, .consult-appointment-btn {
+    -fx-pref-height: 36;
+    -fx-font-size: 13px;
+}
+
+/* let HBox children grow */
+.appointment-card > .hbox { /* not strictly necessary, but kept */
+    -fx-hgrow: always;
+}
+
+/* See more card */
+.see-more-card {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #e2e8f0;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-pref-width: 180;
+    -fx-pref-height: 140;
+    -fx-alignment: center;
+}
+
+/* Buttons in appointment cards */
+.view-appointment-btn, .consult-appointment-btn {
+    -fx-font-size: 13px;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+}
+
+/* Make sure card itself doesn’t clip content */
+.appointment-card {
+    -fx-alignment: top-center;
+    -fx-padding: 12;
+    -fx-spacing: 8;
+}
+
+/* Let buttons stretch evenly if card width changes */
+.hbox {
+    -fx-alignment: center;
+}
+
+/* ===== IMPROVED NETFLIX CAROUSEL STYLES ===== */
+.carousel-container {
+    -fx-padding: 10 0 15 0;
+}
+
+.netflix-carousel {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+    -fx-background: transparent;
+}
+
+.netflix-carousel .viewport {
+    -fx-background-color: transparent;
+}
+
+.appointments-carousel {
+    -fx-spacing: 15;
+    -fx-padding: 10 20 10 20;
+    -fx-alignment: center-left;
+}
+
+/* Improved Appointment Cards */
+.appointment-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-padding: 15;
+    -fx-pref-width: 280px;
+    -fx-pref-height: 180px;
+    -fx-min-width: 280px;
+    -fx-min-height: 180px;
+    -fx-max-width: 280px;
+    -fx-max-height: 180px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 6, 0, 2, 2);
+    -fx-alignment: top-left;
+}
+
+.appointment-card:hover {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #3b82f6;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.15), 10, 0, 4, 4);
+    -fx-translate-y: -2;
+}
+
+/* Fixed Button Styles */
+.view-appointment-btn {
+    -fx-background-color: #1e40af;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 12;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+    -fx-pref-width: 100px;
+    -fx-pref-height: 32px;
+}
+
+.view-appointment-btn:hover {
+    -fx-background-color: #1e3a8a;
+    -fx-effect: dropshadow(three-pass-box, rgba(30,64,175,0.3), 4, 0, 0, 2);
+}
+
+.consult-appointment-btn {
+    -fx-background-color: #10b981;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 12;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+    -fx-pref-width: 100px;
+    -fx-pref-height: 32px;
+}
+
+.consult-appointment-btn:hover {
+    -fx-background-color: #059669;
+    -fx-effect: dropshadow(three-pass-box, rgba(16,185,129,0.3), 4, 0, 0, 2);
+}
+
+/* Improved See More Card */
+.see-more-card {
+    -fx-background-color: #f8fafc;
+    -fx-background-radius: 12;
+    -fx-border-color: #cbd5e1;
+    -fx-border-width: 2;
+    -fx-border-style: dashed;
+    -fx-border-radius: 12;
+    -fx-padding: 20;
+    -fx-cursor: hand;
+    -fx-pref-width: 120px;
+    -fx-pref-height: 160px;
+    -fx-alignment: center;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 4, 0, 2, 2);
+}
+
+.see-more-card:hover {
+    -fx-background-color: #e0f2fe;
+    -fx-border-color: #3b82f6;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.15), 6, 0, 3, 3);
+}
+
+.see-more-text {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-alignment: center;
+    -fx-wrap-text: true;
+}
+
+.see-more-card:hover .see-more-text {
+    -fx-text-fill: #3b82f6;
+}
+
+/* Improved text styles in cards */
+.patient-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+    -fx-wrap-text: true;
+}
+
+.appointment-time {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+    -fx-font-weight: 600;
+}
+
+.complaint-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #475569;
+    -fx-wrap-text: true;
+    -fx-pref-height: 40px;
+}
+
+.patient-info {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748b;
+}
+
+/* Scroll bar styling */
+.netflix-carousel .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+    -fx-pref-height: 6px;
+}
+
+.netflix-carousel .scroll-bar:horizontal .track {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 3px;
+}
+
+.netflix-carousel .scroll-bar:horizontal .thumb {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 3px;
+}
+
+.netflix-carousel .scroll-bar:horizontal .thumb:hover {
+    -fx-background-color: #94a3b8;
+}
+
+/* Button container alignment */
+.appointment-card > HBox {
+    -fx-alignment: center;
+    -fx-spacing: 8;
+    -fx-padding: 5 0 0 0;
+}
+
+/* Search and Filter Styles */
+.search-highlight {
+    -fx-background-color: #fff3cd;
+    -fx-border-color: #ffc107;
+    -fx-border-width: 1;
+}
+
+.empty-state {
+    -fx-text-fill: #64748b;
+    -fx-font-style: italic;
+    -fx-padding: 40;
+    -fx-alignment: center;
+    -fx-font-size: 14px;
+}
+
+.search-results-count {
+    -fx-font-size: 12px;
+    -fx-text-fill: #475569;
+    -fx-font-weight: 600;
+    -fx-padding: 5 0;
+}
+
+/* Active filter states */
+.filter-chip.active {
+    -fx-background-color: #1e40af;
+    -fx-text-fill: white;
+}
+
+.filter-chip:active {
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+}
+
+/* ===== FIXED APPOINTMENT CARD STYLES ===== */
+.appointment-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-padding: 15;
+    -fx-pref-width: 280px;
+    -fx-pref-height: 200px;
+    -fx-min-width: 280px;
+    -fx-min-height: 200px;
+    -fx-max-width: 200px;
+    -fx-max-height: 180px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 6, 0, 2, 2);
+    -fx-alignment: top-left;
+}
+
+.appointment-card:hover {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #3b82f6;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.15), 10, 0, 4, 4);
+    -fx-translate-y: -2;
+}
+
+/* === FIXED BUTTON STYLES === */
+.view-appointment-btn {
+    -fx-background-color: #1e40af;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 12;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+    -fx-pref-width: 110px;
+    -fx-pref-height: 32px;
+    -fx-min-width: 110px;
+    -fx-min-height: 32px;
+    -fx-max-width: 110px;
+    -fx-max-height: 32px;
+}
+
+.view-appointment-btn:hover {
+    -fx-background-color: #1e3a8a;
+    -fx-effect: dropshadow(three-pass-box, rgba(30,64,175,0.3), 4, 0, 0, 2);
+}
+
+.consult-appointment-btn {
+    -fx-background-color: #10b981;
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-padding: 8 12;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+    -fx-pref-width: 110px;
+    -fx-pref-height: 32px;
+    -fx-min-width: 110px;
+    -fx-min-height: 32px;
+    -fx-max-width: 110px;
+    -fx-max-height: 32px;
+}
+
+.consult-appointment-btn:hover {
+    -fx-background-color: #059669;
+    -fx-effect: dropshadow(three-pass-box, rgba(16,185,129,0.3), 4, 0, 0, 2);
+}
+
+/* Button container - CRITICAL FIX */
+.appointment-card > HBox:last-child {
+    -fx-alignment: center;
+    -fx-spacing: 8;
+    -fx-padding: 8 0 0 0;
+    -fx-pref-width: 250px;
+}
+
+/* Text styles */
+.patient-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+    -fx-wrap-text: true;
+}
+
+.appointment-time {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+    -fx-font-weight: 600;
+}
+
+.complaint-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #475569;
+    -fx-wrap-text: true;
+    -fx-pref-height: 40px;
+    -fx-max-width: 250px;
+}
+
+.patient-info {
+    -fx-font-size: 11px;
+    -fx-text-fill: #64748b;
+}
+
+/* Ensure proper spacing */
+.appointment-card > VBox {
+    -fx-spacing: 8;
+    -fx-pref-width: 250px;
+}
+.appointment-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-padding: 15;
+    -fx-pref-width: 280px;
+    -fx-pref-height: 200px;
+    -fx-min-width: 280px;
+    -fx-min-height: 200px;
+    -fx-max-width: 280px;
+    -fx-max-height: 200px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.08), 6, 0, 2, 2);
+}
+
+/* Force button container to bottom */
+.appointment-card > HBox:last-child {
+    -fx-alignment: center;
+    -fx-spacing: 8;
+    -fx-padding: 10 0 0 0;
+}
+
+/* ===== MODERN TAB STYLES ===== */
+.modern-tab-pane {
+    -fx-background-color: transparent;
+    -fx-tab-min-height: 50px;
+    -fx-tab-max-height: 50px;
+}
+
+.modern-tab-pane .tab-header-area {
+    -fx-padding: 0;
+}
+
+.modern-tab-pane .tab-header-background {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.modern-tab {
+    -fx-background-color: transparent;
+    -fx-padding: 0 20px;
+    -fx-cursor: hand;
+}
+
+.modern-tab .tab-label {
+    -fx-text-fill: #64748b;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-padding: 15 0;
+}
+
+.modern-tab:selected {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #3b82f6;
+    -fx-border-width: 0 0 3 0;
+}
+
+.modern-tab:selected .tab-label {
+    -fx-text-fill: #1e40af;
+    -fx-font-weight: bold;
+}
+
+.modern-tab:hover {
+    -fx-background-color: #f1f5f9;
+}
+
+.modern-tab:hover .tab-label {
+    -fx-text-fill: #475569;
+}
+
+/* Tab content area */
+.modern-tab-pane .tab-content-area {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* Disabled tab style */
+.modern-tab:disabled {
+    -fx-opacity: 0.5;
+    -fx-cursor: default;
+}
+
+.modern-tab:disabled .tab-label {
+    -fx-text-fill: #94a3b8;
+}
+
+/* ===== STATUS MANAGEMENT STYLES ===== */
+.status-workflow {
+    -fx-background-color: #f0f9ff;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #e0f2fe;
+    -fx-padding: 15;
+}
+
+.status-step {
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-padding: 8 12;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+}
+
+.status-step.pending {
+    -fx-background-color: #fef3c7;
+    -fx-text-fill: #d97706;
+}
+
+.status-step.confirmed {
+    -fx-background-color: #dbeafe;
+    -fx-text-fill: #1e40af;
+}
+
+.status-step.completed {
+    -fx-background-color: #d1fae5;
+    -fx-text-fill: #065f46;
+}
+
+.status-step.cancelled {
+    -fx-background-color: #fee2e2;
+    -fx-text-fill: #dc2626;
+}
+
+/* Action button variants */
+.success-btn {
+    -fx-background-color: #10b981;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-padding: 10 16;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.success-btn:hover {
+    -fx-background-color: #059669;
+    -fx-effect: dropshadow(three-pass-box, rgba(16,185,129,0.3), 6, 0, 0, 2);
+}
+
+.warning-btn {
+    -fx-background-color: #f59e0b;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-padding: 10 16;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.warning-btn:hover {
+    -fx-background-color: #d97706;
+}
+
+.danger-btn {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+    -fx-background-radius: 8;
+    -fx-padding: 10 16;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.danger-btn:hover {
+    -fx-background-color: #dc2626;
+}
+
+/* ===== STATUS ANIMATIONS ===== */
+.status-change-pulse {
+    -fx-effect: dropshadow(three-pass-box, rgba(16,185,129,0.6), 10, 0, 0, 0);
+}
+
+@keyframes pulse {
+    0% { -fx-scale-x: 1; -fx-scale-y: 1; }
+    50% { -fx-scale-x: 1.05; -fx-scale-y: 1.05; }
+    100% { -fx-scale-x: 1; -fx-scale-y: 1; }
+}
+
+.status-updated {
+    -fx-animation: pulse 0.5s ease-in-out;
+}
+/* ===== TEMPORARY FIX - FORCE VISIBLE NUMBERS ===== */
+#lblUrgentCases, #lblCompletedToday {
+    -fx-text-fill: #000000 !important;
+    -fx-font-size: 32px !important;
+    -fx-font-weight: bold !important;
+}
+
+/* ===== QUICK FIX FOR STATS NUMBERS ===== */
+.stats-card-value.urgent,
+.stats-card-value.completed {
+    -fx-text-fill: #000000 !important;
+    -fx-font-size: 32px !important;
+    -fx-font-weight: bold !important;
+}
+
+/* ===== WHATSAPP-STYLE CHAT INTERFACE ===== */
+
+/* Chat Header */
+.chat-header {
+    -fx-background-color: #075e54;
+    -fx-border-color: #075e54;
+    -fx-border-width: 0 0 1 0;
+}
+
+.chat-patient-name {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.chat-appointment-info {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.8);
+}
+
+.chat-header-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-padding: 8 12;
+    -fx-background-radius: 20;
+    -fx-cursor: hand;
+}
+
+.chat-header-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.1);
+}
+
+.messages-container {
+    -fx-background-color: #e5ddd5;
+}
+
+.messages-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 10;
+}
+
+.messages-scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.messages-area {
+    -fx-spacing: 10;
+    -fx-padding: 10;
+    -fx-background-color: transparent;
+}
+
+/* Message Bubbles */
+.message-container {
+    -fx-padding: 5 15;
+}
+
+.message-bubble {
+    -fx-background-radius: 18;
+    -fx-padding: 12 16;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 4, 0, 1, 1);
+    -fx-max-width: 500;
+}
+
+.doctor-message {
+    -fx-background-color: #dcf8c6;
+    -fx-border-color: #b3e099;
+    -fx-border-width: 1;
+    -fx-border-radius: 18;
+}
+
+.patient-message {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+    -fx-border-width: 1;
+    -fx-border-radius: 18;
+}
+
+.message-sender {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #075e54;
+}
+
+.message-time {
+    -fx-font-size: 10px;
+    -fx-text-fill: #666666;
+}
+
+.message-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: #1a1a1a;
+    -fx-wrap-text: true;
+}
+
+/* Typing Container */
+.typing-container {
+    -fx-background-color: #f0f0f0;
+    -fx-border-color: #d0d0d0;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* Template Quick Select */
+.template-quick-select {
+    -fx-background-color: #f8f9fa;
+    -fx-border-color: #e9ecef;
+    -fx-border-width: 0 0 1 0;
+}
+
+.template-label {
+    -fx-font-size: 12px;
+    -fx-text-fill: #6c757d;
+    -fx-font-weight: bold;
+}
+
+.template-quick-btn {
+    -fx-background-color: #e9ecef;
+    -fx-text-fill: #495057;
+    -fx-font-size: 11px;
+    -fx-padding: 4 8;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-cursor: hand;
+}
+
+.template-quick-btn:hover {
+    -fx-background-color: #dee2e6;
+    -fx-text-fill: #212529;
+}
+
+.template-close-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6c757d;
+    -fx-font-size: 12px;
+    -fx-padding: 4 8;
+    -fx-cursor: hand;
+}
+
+.template-close-btn:hover {
+    -fx-text-fill: #dc3545;
+}
+
+/* Message Input */
+.message-input-container {
+    -fx-background-color: white;
+    -fx-padding: 10 15;
+}
+
+.emoji-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: #6c757d;
+    -fx-font-size: 18px;
+    -fx-padding: 8 12;
+    -fx-background-radius: 20;
+    -fx-cursor: hand;
+}
+
+.emoji-btn:hover {
+    -fx-background-color: #f8f9fa;
+}
+
+.message-textarea {
+    -fx-background-color: white;
+    -fx-border-color: #e0e0e0;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 12 16;
+    -fx-font-size: 14px;
+    -fx-font-family: "Segoe UI", system;
+}
+
+.message-textarea:focused {
+    -fx-border-color: #075e54;
+    -fx-effect: dropshadow(three-pass-box, rgba(5,94,84,0.1), 4, 0, 0, 2);
+}
+
+.send-message-btn {
+    -fx-background-color: #075e54;
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-padding: 10 14;
+    -fx-min-width: 40;
+    -fx-min-height: 40;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(5,94,84,0.3), 4, 0, 0, 2);
+}
+
+.send-message-btn:hover {
+    -fx-background-color: #054c44;
+    -fx-effect: dropshadow(three-pass-box, rgba(5,94,84,0.4), 6, 0, 0, 3);
+}
+
+.send-message-btn:disabled {
+    -fx-background-color: #cccccc;
+    -fx-text-fill: #666666;
+    -fx-effect: none;
+    -fx-cursor: default;
+}
+
+.typing-indicator {
+    -fx-font-size: 10px;
+    -fx-text-fill: #6c757d;
+    -fx-font-style: italic;
+}
+
+/* Scroll Bar Styling for Messages */
+.messages-scroll-pane .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.messages-scroll-pane .scroll-bar:vertical .track {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.messages-scroll-pane .scroll-bar:vertical .thumb {
+    -fx-background-color: rgba(0,0,0,0.2);
+    -fx-background-radius: 4;
+}
+
+.messages-scroll-pane .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: rgba(0,0,0,0.3);
+}
+
+/* Smooth transitions */
+.message-bubble {
+    -fx-transition: all 0.3s ease;
+}
+
+.message-bubble:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 6, 0, 2, 2);
+}
+
+/* Message Status Indicators */
+.message-status {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+}
+
+.message-sent {
+    -fx-text-fill: #666666;
+}
+
+.message-read {
+    -fx-text-fill: #34b7f1;
+}
+
+/* ===== PREMIUM APPOINTMENTS VIEW STYLES ===== */
+
+.premium-appointments-view {
+    -fx-background-color: linear-gradient(to bottom, #667eea, #764ba2);
+}
+
+.premium-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.premium-content-container {
+    -fx-background-color: transparent;
+    -fx-spacing: 0;
+}
+
+/* ===== PREMIUM HEADER SECTION ===== */
+.premium-header-section {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);
+}
+
+.premium-main-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.premium-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: rgba(255,255,255,0.8);
+}
+
+.premium-back-btn {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 10 20;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.premium-back-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.3);
+}
+
+.premium-search-field {
+    -fx-background-color: rgba(255,255,255,0.15);
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: rgba(255,255,255,0.7);
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 10 20;
+    -fx-font-size: 14px;
+}
+
+.premium-search-field:focused {
+    -fx-border-color: rgba(255,255,255,0.6);
+    -fx-background-color: rgba(255,255,255,0.2);
+}
+
+/* ===== SYNC INDICATOR ===== */
+.sync-indicator {
+    -fx-background-color: #10b981;
+    -fx-background-radius: 50%;
+    -fx-pref-width: 8px;
+    -fx-pref-height: 8px;
+}
+
+.sync-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.8);
+}
+
+/* ===== ANIMATED STATS CARDS ===== */
+.stats-cards-container {
+    -fx-spacing: 20;
+    -fx-padding: 30;
+    -fx-alignment: center;
+}
+
+.premium-stats-card {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-background-radius: 16;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-padding: 25;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 0, 5);
+    -fx-alignment: center-left;
+}
+
+.premium-stats-card:hover {
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+    -fx-border-color: rgba(255,255,255,0.3);
+}
+
+.stats-card-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: rgba(255,255,255,0.9);
+}
+
+.stats-card-value {
+    -fx-font-size: 36px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.stats-card-value.completed {
+    -fx-text-fill: #34d399;
+}
+
+.stats-card-value.pending {
+    -fx-text-fill: #fbbf24;
+}
+
+.stats-card-value.confirmed {
+    -fx-text-fill: #60a5fa;
+}
+
+.stats-card-subtext {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.7);
+}
+
+/* ===== FILTER SECTION ===== */
+.filter-section {
+    -fx-background-color: rgba(255, 255, 255, 0.05);
+}
+
+.filter-section-label {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.filter-chip {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-text-fill: white;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-border-width: 1;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 8 16;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.filter-chip:hover {
+    -fx-background-color: rgba(255,255,255,0.2);
+}
+
+.filter-chip.active {
+    -fx-background-color: rgba(59, 130, 246, 0.8);
+    -fx-border-color: rgba(59, 130, 246, 1);
+}
+
+.filter-chip.pending {
+    -fx-background-color: rgba(245, 158, 11, 0.8);
+    -fx-border-color: rgba(245, 158, 11, 1);
+}
+
+.filter-chip.confirmed {
+    -fx-background-color: rgba(16, 185, 129, 0.8);
+    -fx-border-color: rgba(16, 185, 129, 1);
+}
+
+.filter-chip.urgent {
+    -fx-background-color: rgba(239, 68, 68, 0.8);
+    -fx-border-color: rgba(239, 68, 68, 1);
+}
+
+.premium-filter-combo {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-text-fill: white;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 8 12;
+}
+
+.premium-datepicker {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-text-fill: white;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+}
+
+.refresh-btn {
+    -fx-background-color: rgba(255,255,255,0.2);
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 8 16;
+    -fx-font-size: 12px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.refresh-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.3);
+}
+
+/* ===== APPOINTMENTS GRID SECTION ===== */
+.appointments-grid-section {
+    -fx-background-color: transparent;
+}
+
+.results-count {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: rgba(255,255,255,0.9);
+}
+
+.hint-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.7);
+    -fx-font-style: italic;
+}
+
+.premium-appointments-grid {
+    -fx-background-color: transparent;
+}
+
+/* ===== PREMIUM APPOINTMENT CARDS ===== */
+.premium-appointment-card {
+    -fx-background-color: rgba(255, 255, 255, 0.95);
+    -fx-background-radius: 16;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5);
+    -fx-padding: 20;
+    -fx-pref-width: 380;
+    -fx-pref-height: 240;
+    -fx-cursor: hand;
+}
+
+.premium-appointment-card:hover {
+    -fx-background-color: white;
+    -fx-border-color: #3b82f6;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.3), 20, 0, 0, 8);
+}
+
+/* ===== MODERN LIST VIEW STYLES ===== */
+
+.appointments-list-section {
+    -fx-background-color: transparent;
+}
+
+.list-header {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-background-radius: 8;
+    -fx-padding: 12 20;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 8;
+}
+
+.list-column-header {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: rgba(255,255,255,0.9);
+}
+
+.modern-appointments-list {
+    -fx-background-color: transparent;
+    -fx-spacing: 1;
+}
+
+/* Modern List Item */
+.modern-list-item {
+    -fx-background-color: rgba(255,255,255,0.95);
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.05), 4, 0, 1, 1);
+    -fx-cursor: hand;
+    -fx-transition: all 0.2s ease;
+}
+
+.modern-list-item:hover {
+    -fx-background-color: white;
+    -fx-border-color: #3b82f6;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.15), 8, 0, 2, 3);
+    -fx-translate-y: -1;
+}
+
+/* List Item Text Styles */
+.list-patient-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1e293b;
+}
+
+.list-patient-details {
+    -fx-font-size: 12px;
+    -fx-text-fill: #64748b;
+}
+
+.list-appointment-time {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: #1e40af;
+}
+
+.list-appointment-department {
+    -fx-font-size: 12px;
+    -fx-text-fill: #475569;
+}
+
+.list-reason {
+    -fx-font-size: 13px;
+    -fx-text-fill: #475569;
+    -fx-wrap-text: true;
+}
+
+/* Status Badges for List */
+.status-badge-list {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 8;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+    -fx-alignment: center;
+}
+
+.status-badge-list.confirmed {
+    -fx-background-color: #10b981;
+}
+
+.status-badge-list.pending {
+    -fx-background-color: #f59e0b;
+}
+
+.status-badge-list.completed {
+    -fx-background-color: #3b82f6;
+}
+
+.status-badge-list.cancelled {
+    -fx-background-color: #ef4444;
+}
+
+.status-badge-list.urgent {
+    -fx-background-color: #dc2626;
+}
+
+/* List Action Buttons */
+.list-action-btn {
+    -fx-background-color: #f8fafc;
+    -fx-text-fill: #475569;
+    -fx-border-color: #e2e8f0;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-padding: 6 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-pref-width: 60px;
+}
+
+.list-action-btn:hover {
+    -fx-background-color: #e2e8f0;
+}
+
+.list-action-btn-primary {
+    -fx-background-color: #1e40af;
+    -fx-text-fill: white;
+    -fx-border-color: #1e40af;
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-padding: 6 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-pref-width: 60px;
+}
+
+.list-action-btn-primary:hover {
+    -fx-background-color: #1e3a8a;
+}
+
+/* Empty State for List */
+.list-empty-state {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-background-radius: 12;
+    -fx-padding: 40;
+    -fx-alignment: center;
+}
+
+.list-empty-state Label {
+    -fx-text-fill: rgba(255,255,255,0.7);
+    -fx-font-size: 14px;
+    -fx-font-style: italic;
+}
+
+/* Responsive list adjustments */
+@media (max-width: 1200px) {
+    .modern-list-item {
+        -fx-pref-height: 70px;
+        -fx-padding: 12 15;
+    }
+    
+    .list-patient-name {
+        -fx-font-size: 13px;
+    }
+    
+    .list-appointment-time {
+        -fx-font-size: 12px;
+    }
+}
+
+/* Smooth transitions for list interactions */
+.modern-list-item {
+    -fx-transition: all 0.2s ease;
+}
+
+.list-action-btn, .list-action-btn-primary {
+    -fx-transition: all 0.15s ease;
+}
+
+/* ===== GLASSMORPHISM ANALYTICS DASHBOARD ===== */
+
+.glass-dashboard {
+    -fx-background-color: linear-gradient(to bottom, #0f172a, #1e293b);
+}
+
+.glass-scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.glass-scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.glass-content-container {
+    -fx-background-color: transparent;
+    -fx-spacing: 0;
+}
+
+/* ===== GLASS HEADER ===== */
+.glass-header-section {
+    -fx-background-color: rgba(30, 58, 138, 0.2);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 15, 0, 0, 5);
+}
+
+.glass-main-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.glass-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: rgba(255,255,255,0.8);
+}
+
+.glass-back-btn {
+    -fx-background-color: rgba(30, 58, 138, 0.3);
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 10 20;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-border-color: rgba(59, 130, 246, 0.4);
+    -fx-border-width: 1;
+}
+
+.glass-back-btn:hover {
+    -fx-background-color: rgba(30, 58, 138, 0.5);
+}
+
+.glass-sync-indicator {
+    -fx-background-color: #10b981;
+    -fx-background-radius: 50%;
+    -fx-pref-width: 8px;
+    -fx-pref-height: 8px;
+}
+
+.glass-sync-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.8);
+}
+
+/* ===== 4 GLASS CARDS ===== */
+.glass-cards-container {
+    -fx-spacing: 20;
+    -fx-padding: 30;
+    -fx-alignment: center;
+}
+
+.glass-card {
+    -fx-background-color: rgba(30, 41, 59, 0.6);
+    -fx-border-color: rgba(59, 130, 246, 0.3);
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 25;
+    -fx-effect: dropshadow(three-pass-box, rgba(30, 58, 138, 0.2), 15, 0, 0, 5);
+    -fx-alignment: center-left;
+    -fx-pref-width: 200;
+}
+
+.glass-card:hover {
+    -fx-background-color: rgba(30, 41, 59, 0.8);
+    -fx-border-color: rgba(59, 130, 246, 0.6);
+    -fx-effect: dropshadow(three-pass-box, rgba(30, 58, 138, 0.3), 20, 0, 0, 8);
+    -fx-translate-y: -2;
+}
+
+.glass-card-title {
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: rgba(255,255,255,0.9);
+}
+
+.glass-card-metric {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 10 0 5 0;
+}
+
+.trend-up {
+    -fx-text-fill: #10b981;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.trend-down {
+    -fx-text-fill: #ef4444;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+.trend-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.8);
+    -fx-font-weight: 600;
+}
+
+.mini-chart {
+    -fx-background-color: rgba(30, 41, 59, 0.4);
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-pref-height: 40;
+    -fx-padding: 5;
+}
+
+/* ===== TWO-PANEL LAYOUT ===== */
+.panels-container {
+    -fx-spacing: 20;
+    -fx-alignment: top-center;
+}
+
+.glass-panel {
+    -fx-background-color: rgba(30, 41, 59, 0.5);
+    -fx-border-color: rgba(59, 130, 246, 0.2);
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-padding: 0;
+    -fx-effect: dropshadow(three-pass-box, rgba(30, 58, 138, 0.15), 20, 0, 0, 8);
+    -fx-pref-width: 400;
+}
+
+.glass-panel:hover {
+    -fx-background-color: rgba(30, 41, 59, 0.7);
+    -fx-border-color: rgba(59, 130, 246, 0.3);
+}
+
+.panel-header {
+    -fx-background-color: rgba(30, 58, 138, 0.3);
+    -fx-background-radius: 20 20 0 0;
+    -fx-border-color: rgba(59, 130, 246, 0.2);
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 20 25;
+}
+
+.panel-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.glass-search-field {
+    -fx-background-color: rgba(30, 41, 59, 0.6);
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: rgba(255,255,255,0.6);
+    -fx-border-color: rgba(59, 130, 246, 0.4);
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-padding: 8 15;
+    -fx-font-size: 13px;
+}
+
+.glass-search-field:focused {
+    -fx-border-color: rgba(59, 130, 246, 0.8);
+    -fx-background-color: rgba(30, 41, 59, 0.8);
+}
+
+/* ===== APPOINTMENTS LIST ===== */
+.appointments-list {
+    -fx-background-color: transparent;
+    -fx-spacing: 1;
+    -fx-padding: 0;
+}
+
+/* Modern List Item */
+.modern-list-item {
+    -fx-background-color: rgba(30, 41, 59, 0.3);
+    -fx-border-color: rgba(59, 130, 246, 0.1);
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 15 20;
+    -fx-cursor: hand;
+}
+
+.modern-list-item:hover {
+    -fx-background-color: rgba(30, 41, 59, 0.5);
+    -fx-border-color: rgba(59, 130, 246, 0.2);
+}
+
+.list-patient-name {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.list-patient-details {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.7);
+}
+
+.list-appointment-time {
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-text-fill: rgba(59, 130, 246, 0.9);
+}
+
+.list-appointment-department {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.7);
+}
+
+.list-reason {
+    -fx-font-size: 13px;
+    -fx-text-fill: rgba(255,255,255,0.8);
+    -fx-wrap-text: true;
+}
+
+.status-badge-list {
+    -fx-font-size: 10px;
+    -fx-font-weight: bold;
+    -fx-padding: 4 8;
+    -fx-background-radius: 10;
+    -fx-text-fill: white;
+}
+
+.status-badge-list.confirmed {
+    -fx-background-color: rgba(16, 185, 129, 0.8);
+}
+
+.status-badge-list.completed {
+    -fx-background-color: rgba(59, 130, 246, 0.8);
+}
+
+.status-badge-list.pending {
+    -fx-background-color: rgba(245, 158, 11, 0.8);
+}
+
+/* ===== ANALYTICS CHARTS ===== */
+.analytics-content {
+    -fx-spacing: 25;
+    -fx-padding: 25;
+}
+
+.chart-section {
+    -fx-spacing: 15;
+}
+
+.chart-title {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.donut-container {
+    -fx-spacing: 20;
+    -fx-alignment: center;
+}
+
+.donut-chart {
+    -fx-background-color: rgba(30, 41, 59, 0.4);
+    -fx-background-radius: 75;
+    -fx-border-radius: 75;
+    -fx-border-color: rgba(59, 130, 246, 0.2);
+}
+
+.donut-center-text {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.chart-legend {
+    -fx-spacing: 10;
+}
+
+.legend-color {
+    -fx-pref-width: 12px;
+    -fx-pref-height: 12px;
+    -fx-background-radius: 6;
+}
+
+.confirmed-legend {
+    -fx-background-color: #3b82f6;
+}
+
+.completed-legend {
+    -fx-background-color: #10b981;
+}
+
+.pending-legend {
+    -fx-background-color: #f59e0b;
+}
+
+.cancelled-legend {
+    -fx-background-color: #6b7280;
+}
+
+.legend-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.9);
+}
+
+.line-chart {
+    -fx-background-color: rgba(30, 41, 59, 0.4);
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(59, 130, 246, 0.2);
+    -fx-padding: 10;
+}
+
+.chart-toggle-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(255,255,255,0.7);
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+}
+
+.chart-toggle-btn:hover {
+    -fx-text-fill: white;
+}
+
+/* List Action Buttons */
+.list-action-btn {
+    -fx-background-color: rgba(30, 41, 59, 0.6);
+    -fx-text-fill: white;
+    -fx-border-color: rgba(59, 130, 246, 0.4);
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-padding: 6 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.list-action-btn:hover {
+    -fx-background-color: rgba(30, 41, 59, 0.8);
+}
+
+.list-action-btn-primary {
+    -fx-background-color: rgba(59, 130, 246, 0.8);
+    -fx-text-fill: white;
+    -fx-border-color: rgba(59, 130, 246, 0.9);
+    -fx-border-width: 1;
+    -fx-border-radius: 6;
+    -fx-padding: 6 12;
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+}
+
+.list-action-btn-primary:hover {
+    -fx-background-color: rgba(59, 130, 246, 1);
+}
+
+/* ===== MINI LINE CHARTS ===== */
+.mini-line-chart {
+    -fx-background-color: transparent;
+}
+
+.mini-line-chart .chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.mini-line-chart .chart-series-line {
+    -fx-stroke-width: 2px;
+    -fx-stroke-line-cap: round;
+}
+
+.mini-line-chart .chart-vertical-grid-lines,
+.mini-line-chart .chart-horizontal-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.mini-line-chart .axis {
+    -fx-tick-mark-visible: false;
+    -fx-tick-labels-visible: false;
+}
+
+/* ===== DONUT CHART ===== */
+.donut-chart {
+    -fx-background-color: transparent;
+}
+
+.donut-chart .chart-pie {
+    -fx-border-color: transparent;
+    -fx-border-width: 0;
+}
+
+.donut-chart .chart-pie-label {
+    -fx-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+}
+
+.donut-chart .chart-legend {
+    -fx-background-color: transparent;
+    -fx-legend-visible: false;
+}
+
+.donut-chart .chart-content {
+    -fx-padding: 0;
+}
+
+/* Create donut hole using inner radius */
+.donut-chart .chart-pie-label-line {
+    -fx-stroke: transparent;
+}
+
+/* ===== LINE CHART ===== */
+.line-chart {
+    -fx-background-color: transparent;
+}
+
+.line-chart .chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+.line-chart .chart-vertical-grid-lines,
+.line-chart .chart-horizontal-grid-lines {
+    -fx-stroke: rgba(59, 130, 246, 0.1);
+}
+
+.line-chart .chart-series-line {
+    -fx-stroke-width: 3px;
+    -fx-stroke-line-cap: round;
+}
+
+.line-chart .axis {
+    -fx-tick-mark-visible: false;
+    -fx-tick-labels-visible: false;
+    -fx-stroke: rgba(59, 130, 246, 0.3);
+}
+
+.line-chart .axis-tick-mark,
+.line-chart .axis-minor-tick-mark {
+    -fx-stroke: transparent;
+}
+
+/* ===== IMPROVE LEGEND VISIBILITY ===== */
+.chart-legend {
+    -fx-background-color: transparent;
+    -fx-spacing: 12;
+    -fx-padding: 10;
+}
+
+.legend-text {
+    -fx-font-size: 13px !important;
+    -fx-text-fill: rgba(255,255,255,0.95) !important;
+    -fx-font-weight: 600 !important;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 0, 1);
+}
+
+.legend-color {
+    -fx-pref-width: 14px !important;
+    -fx-pref-height: 14px !important;
+    -fx-background-radius: 7 !important;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 2, 0, 0, 1);
+}
+
+.confirmed-legend {
+    -fx-background-color: #3b82f6 !important;
+}
+
+.completed-legend {
+    -fx-background-color: #10b981 !important;
+}
+
+.pending-legend {
+    -fx-background-color: #f59e0b !important;
+}
+
+.cancelled-legend {
+    -fx-background-color: #6b7280 !important;
+}
+
+/* ===== GLASSMORPHISM ENHANCEMENTS ===== */
+.glass-card {
+    -fx-background-color: rgba(30, 41, 59, 0.6);
+    -fx-border-color: rgba(59, 130, 246, 0.3);
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(30, 58, 138, 0.2), 15, 0, 0, 5);
+}
+
+.glass-card:hover {
+    -fx-background-color: rgba(30, 41, 59, 0.8);
+    -fx-border-color: rgba(59, 130, 246, 0.6);
+    -fx-translate-y: -2;
+}
+
+/* Ensure text remains visible */
+.glass-card-title, .glass-card-metric, .trend-text {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 0, 1);
+}
+
+/* Fix white space in appointment list */
+.appointments-list-container {
+    -fx-padding: 0;
+}
+
+.modern-appointments-list .scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+/* ===== AI ASSISTANT PANEL ===== */
+.ai-assistant-panel {
+    -fx-background-color: linear-gradient(to right, rgba(30, 58, 138, 0.3), rgba(59, 130, 246, 0.2));
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: rgba(59, 130, 246, 0.4);
+    -fx-border-width: 1;
+    -fx-padding: 25;
+    -fx-effect: dropshadow(three-pass-box, rgba(59, 130, 246, 0.2), 20, 0, 0, 5);
+}
+
+.ai-assistant-icon {
+    -fx-font-size: 32px;
+    -fx-padding: 5;
+}
+
+.ai-assistant-text {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-wrap-text: true;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 0, 1);
+}
+
+.ai-assistant-subtitle {
+    -fx-font-size: 12px;
+    -fx-text-fill: rgba(255,255,255,0.7);
+    -fx-font-style: italic;
+}
+
+.refresh-ai-btn {
+    -fx-background-color: rgba(59, 130, 246, 0.3);
+    -fx-text-fill: white;
+    -fx-background-radius: 15;
+    -fx-padding: 8 12;
+    -fx-font-size: 14px;
+    -fx-cursor: hand;
+    -fx-border-color: rgba(59, 130, 246, 0.5);
+    -fx-border-width: 1;
+    -fx-border-radius: 15;
+}
+
+.refresh-ai-btn:hover {
+    -fx-background-color: rgba(59, 130, 246, 0.5);
+    -fx-scale-x: 1.1;
+    -fx-scale-y: 1.1;
+}
+
+/* ===== TODAY'S FOCUS SECTION ===== */
+.focus-section {
+    -fx-spacing: 15;
+    -fx-padding: 20 0 10 0;
+}
+
+.focus-cards-container {
+    -fx-background-color: transparent;
+}
+
+.focus-card {
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 10, 0, 2, 3);
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+}
+
+.focus-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.3), 15, 0, 4, 6);
+    -fx-translate-y: -3;
+}
+
+/* ===== RADAR MENU ===== */
+.radar-carousel-container {
+    -fx-padding: 20 0;
+}
+
+.radar-section {
+    -fx-spacing: 15;
+}
+
+.radar-menu {
+    -fx-background-color: rgba(30, 41, 59, 0.4);
+    -fx-background-radius: 150;
+    -fx-border-radius: 150;
+    -fx-border-color: rgba(59, 130, 246, 0.2);
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.1), 30, 0, 0, 0);
+    -fx-alignment: center;
+    -fx-pref-width: 250;
+    -fx-pref-height: 250;
+}
+
+.radar-center-icon {
+    -fx-font-size: 32px;
+    -fx-text-fill: rgba(59, 130, 246, 0.8);
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.4), 10, 0, 0, 0);
+}
+
+.radar-item {
+    -fx-cursor: hand;
+    -fx-transition: all 0.3s ease;
+}
+
+.radar-item:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.6), 15, 0, 0, 0);
+}
+
+.radar-icon {
+    -fx-font-size: 14px;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Radar item glow animations */
+@keyframes radar-pulse {
+    0% { -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.3), 10, 0, 0, 0); }
+    50% { -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.6), 15, 0, 0, 0); }
+    100% { -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.3), 10, 0, 0, 0); }
+}
+
+.radar-item:pressed {
+    -fx-scale-x: 0.9;
+    -fx-scale-y: 0.9;
+}
+
+/* ===== CAROUSEL SECTION (UNCHANGED STYLING) ===== */
+.carousel-section {
+    -fx-spacing: 15;
+}
+
+.carousel-container {
+    -fx-padding: 10 0 5 0;
+}
+
+/* ===== QUICK ACTIONS SECTION ===== */
+.quick-actions-section {
+    -fx-spacing: 15;
+    -fx-padding: 20 0 10 0;
+}
+
+.quick-actions-container {
+    -fx-background-color: transparent;
+}
+
+.quick-action-btn {
+    -fx-background-color: rgba(30, 41, 59, 0.6);
+    -fx-text-fill: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: rgba(59, 130, 246, 0.3);
+    -fx-border-width: 1;
+    -fx-padding: 12 20;
+    -fx-font-size: 13px;
+    -fx-font-weight: 600;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 6, 0, 2, 2);
+    -fx-transition: all 0.2s ease;
+}
+
+.quick-action-btn:hover {
+    -fx-background-color: rgba(59, 130, 246, 0.3);
+    -fx-border-color: rgba(59, 130, 246, 0.6);
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.2), 10, 0, 3, 4);
+    -fx-translate-y: -2;
+}
+
+.quick-action-btn:pressed {
+    -fx-scale-x: 0.95;
+    -fx-scale-y: 0.95;
+}
+
+/* ===== SECTION HEADERS ===== */
+.section-header {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 1, 1);
+}
+
+/* ===== GLOW ANIMATIONS ===== */
+@keyframes gentle-glow {
+    0% { -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.2), 10, 0, 0, 0); }
+    50% { -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.4), 15, 0, 0, 0); }
+    100% { -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.2), 10, 0, 0, 0); }
+}
+
+.ai-assistant-panel {
+    -fx-animation: gentle-glow 4s ease-in-out infinite;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
+@media (max-width: 1200px) {
+    .radar-carousel-container {
+        -fx-spacing: 20;
+    }
+    
+    .radar-section {
+        -fx-pref-width: 250;
+    }
+    
+    .focus-card {
+        -fx-pref-width: 160;
+        -fx-pref-height: 90;
+    }
+}
+
+/* ===== SMOOTH TRANSITIONS ===== */
+.ai-assistant-panel,
+.focus-card,
+.radar-item,
+.quick-action-btn {
+    -fx-transition: all 0.3s ease;
+}
+
+/* ===== TYPEWRITER CURSOR EFFECT ===== */
+.ai-assistant-text {
+    -fx-border-width: 0;
+}
+
+/* Add blinking cursor effect */
+.ai-assistant-text:focus {
+    -fx-border-width: 0 2 0 0;
+    -fx-border-color: #3b82f6;
+    -fx-animation: blink-cursor 1s step-end infinite;
+}
+
+@keyframes blink-cursor {
+    from, to { -fx-border-color: transparent; }
+    50% { -fx-border-color: #3b82f6; }
+}
+
+/* ===== ENHANCED RADAR EFFECTS ===== */
+.radar-menu {
+    -fx-background-color: 
+        radial-gradient(center 50% 50%, radius 80%, 
+            rgba(59,130,246,0.1) 0%,
+            rgba(30,58,138,0.2) 50%,
+            rgba(15,23,42,0.4) 100%);
+}
+
+.radar-menu Circle {
+    -fx-stroke-dash-array: 5 5;
+    -fx-animation: rotate-radar 20s linear infinite;
+}
+
+@keyframes rotate-radar {
+    from { -fx-rotate: 0; }
+    to { -fx-rotate: 360; }
+}
+
+/* ===== FOCUS CARD ENHANCEMENTS ===== */
+.focus-card Label {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 1, 0, 0, 1);
+}
+
+/* ===== QUICK ACTIONS HOVER EFFECTS ===== */
+.quick-action-btn:hover {
+    -fx-background-color: linear-gradient(to bottom, rgba(59,130,246,0.4), rgba(30,58,138,0.3));
+}
+
+/* ===== AI GREETING TEXT ===== */
+.ai-greeting-text {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 3, 0, 1, 1);
+}
+
+.ai-assistant-text {
+    -fx-font-size: 14px;
+    -fx-text-fill: rgba(255,255,255,0.9);
+    -fx-wrap-text: true;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 1, 0, 0, 1);
+}
+
+/* ===== BALANCED BOTTOM PANEL ===== */
+.bottom-panel {
+    -fx-padding: 25 0 15 0;
+    -fx-alignment: center;
+}
+
+/* ===== PROMINENT QUICK ACCESS ===== */
+.radar-menu-prominent {
+    -fx-background-color: transparent;
+    -fx-pref-width: 240;
+    -fx-pref-height: 240;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.4), 20, 0, 0, 6);
+}
+
+.radar-center-icon {
+    -fx-font-size: 26px;
+    -fx-text-fill: rgba(59,130,246,0.8);
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.4), 10, 0, 0, 0);
+}
+
+/* ===== BALANCED MEDICAL INSIGHTS ===== */
+.education-nudge-panel {
+    -fx-background-color: rgba(255,255,255,0.08);
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-border-color: rgba(59,130,246,0.25);
+    -fx-padding: 20;
+    -fx-pref-width: 360;
+    -fx-pref-height: 220;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 15, 0, 3, 5);
+}
+
+.radar-menu-standalone {
+    -fx-background-color: transparent;
+    -fx-pref-width: 200;
+    -fx-pref-height: 200;
+}
+
+.placeholder-text {
+    -fx-text-fill: rgba(255,255,255,0.5);
+    -fx-font-style: italic;
+    -fx-padding: 30 0;
+}
+/* ===== ENHANCED AI ASSISTANT ===== */
+.ai-assistant-panel {
+    -fx-background-color: linear-gradient(to right, rgba(30, 58, 138, 0.4), rgba(59, 130, 246, 0.3));
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: rgba(59, 130, 246, 0.5);
+    -fx-border-width: 1;
+    -fx-padding: 25;
+    -fx-effect: dropshadow(three-pass-box, rgba(59, 130, 246, 0.3), 20, 0, 0, 5);
+}
+
+.ai-assistant-text {
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-text-fill: white;
+    -fx-wrap-text: true;
+    -fx-line-spacing: 5px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 1, 1);
+}
+
+.ai-greeting-text {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 3, 0, 1, 1);
+}
+
+/* ===== FLOATING QUICK ACCESS ===== */
+.bottom-panel {
+    -fx-padding: 25 0 15 0;
+    -fx-alignment: center;
+}
+
+.radar-menu-floating {
+    -fx-background-color: transparent;
+    -fx-pref-width: 260;
+    -fx-pref-height: 260;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.4), 25, 0, 0, 8);
+}
+
+.radar-center-icon {
+    -fx-font-size: 28px;
+    -fx-text-fill: rgba(59,130,246,0.8);
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.4), 10, 0, 0, 0);
+}
+
+/* Enhanced radar items for larger circle */
+.radar-item {
+    -fx-cursor: hand;
+}
+
+.radar-icon {
+    -fx-text-fill: white;
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.7), 5, 0, 0, 2);
+}
+
+.radar-name-label {
+    -fx-text-fill: white;
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-background-color: rgba(0,0,0,0.7);
+    -fx-background-radius: 10;
+    -fx-padding: 4 10;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.4), 6, 0, 1, 2);
+}
+
+/* Education Nudge Panel */
+.education-nudge-panel {
+    -fx-background-color: rgba(255,255,255,0.08);
+    -fx-background-radius: 18;
+    -fx-border-radius: 18;
+    -fx-border-color: rgba(59,130,246,0.25);
+    -fx-padding: 20;
+    -fx-pref-width: 500;
+    -fx-pref-height: 220;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 15, 0, 3, 5);
+}
+
+/* ===== EDUCATION NUDGE ===== */
+.education-tabs {
+    -fx-padding: 0 0 10 0;
+    -fx-alignment: center;
+}
+
+.education-tab {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-text-fill: rgba(255,255,255,0.8);
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-padding: 6 10;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: rgba(255,255,255,0.2);
+    -fx-cursor: hand;
+}
+
+.education-tab:hover {
+    -fx-background-color: rgba(255,255,255,0.2);
+}
+
+.education-tab.active {
+    -fx-background-color: rgba(59,130,246,0.6);
+    -fx-text-fill: white;
+    -fx-border-color: rgba(59,130,246,0.8);
+}
+
+.education-content {
+    -fx-background-color: rgba(255,255,255,0.05);
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(255,255,255,0.1);
+    -fx-padding: 15;
+    -fx-pref-height: 120;
+}
+
+.education-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: rgba(255,255,255,0.9);
+    -fx-line-spacing: 3px;
+    -fx-text-alignment: center;
+}
+
+.education-nav {
+    -fx-padding: 10 0 0 0;
+}
+
+.education-nav-btn {
+    -fx-background-color: transparent;
+    -fx-text-fill: rgba(255,255,255,0.7);
+    -fx-font-size: 11px;
+    -fx-font-weight: 600;
+    -fx-padding: 4 8;
+    -fx-border-color: rgba(255,255,255,0.3);
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+}
+
+.education-nav-btn:hover {
+    -fx-background-color: rgba(255,255,255,0.1);
+}
+
+.education-counter {
+    -fx-font-size: 11px;
+    -fx-text-fill: rgba(255,255,255,0.6);
+    -fx-font-weight: 600;
+}
+
+/* Add to your CSS */
+.education-nudge-panel.auto-advancing {
+    -fx-border-color: rgba(59,130,246,0.5);
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.2), 10, 0, 0, 2);
+}
+
+.auto-transition-indicator {
+    -fx-font-size: 9px;
+    -fx-text-fill: rgba(59,130,246,0.8);
+    -fx-font-style: italic;
+}
+
+
+/* 🎯 QUICK ACCESS - SIMPLE AND RELIABLE */
+.radar-menu-prominent {
+    -fx-background-color: transparent;
+    -fx-pref-width: 200px;
+    -fx-pref-height: 200px;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.2), 15, 0, 0, 5);
+}
+
+.radar-item {
+    -fx-cursor: hand;
+}
+
+.radar-item .circle {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 4, 0, 1, 1);
+    -fx-transition: all 0.2s ease;
+}
+
+.radar-item:hover .circle {
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.4), 8, 0, 2, 3);
+}
+
+/* 🎯 RADAR CENTER */
+.radar-center-icon {
+    -fx-font-size: 24px;
+    -fx-text-fill: rgba(59,130,246,0.8);
+}
+
+/* 🎯 TOOLTIP STYLING */
+.tooltip {
+    -fx-background-color: rgba(0,0,0,0.8);
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-padding: 5 10;
+    -fx-background-radius: 6;
+}
+
+/* 🆕 GLOBAL MESSAGES DASHBOARD STYLES */
+
+.global-messages-container {
+    -fx-background-color: #f8fafc;
+}
+
+.global-messages-scroll {
+    -fx-background: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 0;
+}
+
+.global-messages-scroll .viewport {
+    -fx-background-color: transparent;
+}
+
+.global-messages-scroll .scroll-bar:vertical {
+    -fx-background-color: transparent;
+}
+
+.global-messages-scroll .scroll-bar:vertical .track {
+    -fx-background-color: #f1f5f9;
+    -fx-background-radius: 0;
+}
+
+.global-messages-scroll .scroll-bar:vertical .thumb {
+    -fx-background-color: #cbd5e1;
+    -fx-background-radius: 4;
+}
+
+.global-messages-scroll .scroll-bar:vertical .thumb:hover {
+    -fx-background-color: #94a3b8;
+}
+
+/* Conversation item animations */
+.global-messages-container .hbox {
+    -fx-transition: all 0.2s ease;
+}
+
+.global-messages-container .hbox:hover {
+    -fx-background-color: #f0f4ff !important;
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.1), 5, 0, 0, 1);
+}
+
+/* Filter button styles */
+.toggle-button {
+    -fx-cursor: hand;
+}
+
+.toggle-button:selected {
+    -fx-effect: dropshadow(three-pass-box, rgba(255,255,255,0.3), 5, 0, 0, 1);
+}
+
+/* Search field focus */
+.text-field:focused {
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.2), 5, 0, 0, 2);
+}
+
+/* Status indicator animations */
+.circle {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 2, 0, 0, 1);
+}
+
+/* Urgent conversation styling */
+.global-messages-container .hbox:has(.label[text="URGENT"]) {
+    -fx-background-color: #fef2f2 !important;
+    -fx-border-color: #fecaca !important;
+}
+
+.global-messages-container .hbox:has(.label[text="URGENT"]):hover {
+    -fx-background-color: #fee2e2 !important;
+}
+
+/* Unread conversation styling */
+.global-messages-container .hbox:has(.label[style*="#ef4444"]) {
+    -fx-background-color: #f0f9ff !important;
+    -fx-border-color: #e0f2fe !important;
+}
+
+/* Responsive design for global messages */
+@media (max-width: 800px) {
+    .global-messages-container {
+        -fx-padding: 10px;
+    }
+    
+    .global-messages-container .hbox {
+        -fx-padding: 10px !important;
+    }
+}
+
+/* Smooth transitions */
+.global-messages-container * {
+    -fx-transition: all 0.3s ease;
+}
+/* ===== SMOOTH RADAR MENU FIXES ===== */
+.radar-item {
+    -fx-transition: all 0.2s ease;
+}
+
+.radar-item:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(59,130,246,0.4), 8, 0, 0, 0);
+}
+
+/* Remove any conflicting transitions */
+.radar-item .circle {
+    -fx-transition: none;
+}
+
+.radar-icon {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 2, 0, 0, 1);
+}
+
+/* === MESSAGE CONTEXT MENU STYLES === */
+.context-menu {
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 8, 0, 0, 2);
+}
+
+.menu-item {
+    -fx-padding: 10 15;
+    -fx-background-radius: 6px;
+    -fx-border-radius: 6px;
+}
+
+.menu-item:hover {
+    -fx-background-color: #f3f4f6;
+}
+
+/* ===== MEDICAL INSIGHTS PANEL FIXES ===== */
+
+/* Light theme - Medical Insights */
+.theme-light .education-nudge-panel {
+    -fx-background-color: white;
+    -fx-border-color: #e2e8f0;
+}
+
+.theme-light .education-tab {
+    -fx-background-color: #f1f5f9;
+    -fx-text-fill: #475569;
+    -fx-border-color: #cbd5e1;
+}
+
+.theme-light .education-tab:hover {
+    -fx-background-color: #e2e8f0;
+}
+
+.theme-light .education-tab.active {
+    -fx-background-color: #1e40af;
+    -fx-text-fill: white;
+    -fx-border-color: #1e40af;
+}
+
+.theme-light .education-content {
+    -fx-background-color: #f8fafc;
+    -fx-border-color: #e2e8f0;
+}
+
+.theme-light .education-text {
+    -fx-text-fill: #1e293b !important;
+}
+
+.theme-light .education-nav-btn {
+    -fx-text-fill: #475569;
+    -fx-border-color: #cbd5e1;
+}
+
+.theme-light .education-nav-btn:hover {
+    -fx-background-color: #f1f5f9;
+}
+
+.theme-light .education-counter {
+    -fx-text-fill: #64748b;
+}
+/* ===== FULL SCHEDULE VIEW - PERMANENT DARK THEME ===== */
+.glass-dashboard,
+.glass-scroll-pane,
+.glass-content-container,
+.glass-header-section,
+.glass-card,
+.glass-panel,
+.glass-search-field {
+    -fx-background-color: #0f172a !important;
+}
+
+.glass-dashboard .glass-main-title,
+.glass-dashboard .glass-subtitle,
+.glass-dashboard .glass-card-title,
+.glass-dashboard .glass-card-metric,
+.glass-dashboard .trend-text,
+.glass-dashboard .panel-title,
+.glass-dashboard .list-patient-name,
+.glass-dashboard .list-patient-details,
+.glass-dashboard .list-appointment-time,
+.glass-dashboard .list-appointment-department,
+.glass-dashboard .list-reason {
+    -fx-text-fill: #f1f5f9 !important;
+}
+
+.glass-dashboard .glass-card {
+    -fx-background-color: #1e293b !important;
+    -fx-border-color: #475569 !important;
+}
+
+.glass-dashboard .glass-panel {
+    -fx-background-color: #1e293b !important;
+    -fx-border-color: #475569 !important;
+}
+
+.glass-dashboard .modern-list-item {
+    -fx-background-color: #1e293b !important;
+    -fx-border-color: #475569 !important;
+}
+
+.glass-dashboard .modern-list-item:hover {
+    -fx-background-color: #334155 !important;
+}
+/* ===== CAROUSEL TEXT VISIBILITY FIX - SPECIFIC ===== */
+
+/* Target ALL text inside appointment cards */
+.theme-light .appointment-card * {
+    -fx-text-fill: #1e293b !important;
+}
+
+.theme-dark .appointment-card * {
+    -fx-text-fill: #f1f5f9 !important;
+}
+
+/* Override specific labels if needed */
+.theme-light .appointment-card .label {
+    -fx-text-fill: #1e293b !important;
+}
+
+.theme-dark .appointment-card .label {
+    -fx-text-fill: #f1f5f9 !important;
+}
+

@@ -1,0 +1,743 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.shape.Circle?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.cms.ui.PatientDashboardController"
+            stylesheets="@../CSS/PatientDashboard.css"
+            fx:id="mainContainer"
+            style="-fx-background-color: #f0f9ff;"
+            prefWidth="1200" prefHeight="800">
+
+    <!-- ===== PREMIUM TOP NAVIGATION ===== -->
+    <top>
+        <HBox styleClass="premium-nav-bar" prefHeight="75">
+            <padding><Insets top="18" right="35" bottom="18" left="35"/></padding>
+            
+            <!-- Brand -->
+            <HBox alignment="CENTER_LEFT" spacing="18" HBox.hgrow="ALWAYS">
+                <Label text="🏥 MediCare" styleClass="premium-brand"/>
+                <Label text="Patient Portal" styleClass="premium-subtitle"/>
+            </HBox>
+            
+           <!-- Updated Navigation - Replaced Medications with Messages -->
+<HBox spacing="10" alignment="CENTER_RIGHT">
+    <!-- Notifications Icon with Badge -->
+    <StackPane>
+        <Button fx:id="btnNotifications" text="🔔" styleClass="notification-btn" 
+                onAction="#showNotificationsPopup">
+            <tooltip>
+                <Tooltip text="Notifications" />
+            </tooltip>
+        </Button>
+        <Label fx:id="lblNotificationBadge" text="0" styleClass="notification-badge" 
+               visible="false" StackPane.alignment="TOP_RIGHT"/>
+    </StackPane>
+    
+    <Button fx:id="btnThemeToggle" text="🎨" styleClass="theme-toggle-btn" 
+            onAction="#toggleTheme">
+        <tooltip>
+            <Tooltip text="Change theme" />
+        </tooltip>
+    </Button>
+    
+    <Button fx:id="btnHome" text="🏠 Dashboard" styleClass="premium-nav-btn"/>
+    <Button fx:id="btnProfile" text="👤 Profile" styleClass="premium-nav-btn"/>
+    <Button fx:id="btnAppointment" text="📅 Appointments" styleClass="premium-nav-btn"/>
+    <Button fx:id="btnMessages" text="💬 Messages" styleClass="premium-nav-btn"/>
+</HBox>
+        </HBox>
+    </top>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <center>
+        <StackPane fx:id="centerPanels" style="-fx-background-color: transparent;">
+            
+            <!-- ===== PREMIUM DASHBOARD ===== -->
+            <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" 
+                       style="-fx-background: transparent; -fx-border-color: transparent; -fx-padding: 0;">
+                <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: transparent;">
+                    
+                    <!-- WELCOME SECTION -->
+                    <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-padding: 10 0 20 0;">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label fx:id="lblWelcomeMessage" text="Welcome back, Allan Bah!" styleClass="premium-welcome-main"/>
+                            <Label fx:id="lblPatientGreeting" text="Here's your health overview for today" styleClass="premium-welcome-sub"/>
+                        </VBox>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <VBox alignment="CENTER_RIGHT" spacing="4">
+                            <Label fx:id="lblPatientId" text="Patient ID: P-4" styleClass="premium-patient-id"/>
+                            <Label fx:id="lblMemberSince" text="Member since: Jan 2024" styleClass="premium-member-since"/>
+                        </VBox>
+                    </HBox>
+
+                    <!-- TOP ROW: Wellness Tips & Health Goals -->
+                    <HBox spacing="20" alignment="TOP_LEFT">
+                        <!-- COMPACT WELLNESS TIPS PANEL -->
+                        <VBox styleClass="premium-card" spacing="12" prefWidth="400" prefHeight="150">
+                            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="💡 Wellness Tips" styleClass="premium-card-header"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                            </HBox>
+                            <VBox fx:id="wellnessTipsContainer" spacing="2" style="-fx-padding: 5 0 0 0;" 
+                                  VBox.vgrow="ALWAYS" alignment="CENTER_LEFT">
+                                <!-- Dynamic content for Wellness Tips -->
+                            </VBox>
+                        </VBox>
+
+                        <!-- HORIZONTAL HEALTH GOALS PANEL -->
+                        <VBox styleClass="premium-card" spacing="12" prefWidth="700" prefHeight="150">
+                            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                            <HBox alignment="CENTER_LEFT" spacing="10">
+                                <Label text="🎯 Health Goals" styleClass="premium-card-header"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                            </HBox>
+                            <HBox fx:id="healthGoalsContainer" spacing="15" style="-fx-padding: 5 0 0 0;" 
+                                  alignment="CENTER_LEFT" HBox.hgrow="ALWAYS">
+                                <!-- Dynamic horizontal health goals -->
+                            </HBox>
+                        </VBox>
+                    </HBox>
+
+                    <!-- MIDDLE ROW: Appointments & Vital Signs -->
+                    <HBox spacing="20" alignment="TOP_LEFT">
+                        <!-- UPCOMING APPOINTMENTS -->
+                        <VBox styleClass="premium-card" spacing="12" prefWidth="600">
+                            <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                            <HBox alignment="CENTER_LEFT" spacing="12">
+                                <Label text="📅 Upcoming Appointments" styleClass="premium-card-header"/>
+                                <Region HBox.hgrow="ALWAYS"/>
+                                <Button text="+ Book New" styleClass="premium-primary-btn" onAction="#showAppointmentPanel"/>
+                            </HBox>
+                            <VBox fx:id="upcomingAppointmentsContainer" spacing="8" style="-fx-padding: 5 0 0 0;">
+                                <!-- Dynamic appointment cards -->
+                            </VBox>
+                            <Label fx:id="lblNoAppointments" text="No upcoming appointments" styleClass="premium-empty-state" visible="false"/>
+                        </VBox>
+
+                        <!-- VITAL SIGNS -->
+                        <VBox styleClass="premium-card" spacing="12" prefWidth="500">
+                            <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+                            <Label text="📊 Vital Signs" styleClass="premium-card-header"/>
+                            
+                            <!-- Horizontal Layout for Vital Signs -->
+                            <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 5 0 0 0;">
+                                <!-- Blood Sugar -->
+                                <VBox styleClass="premium-vital-card-horizontal" spacing="4" prefWidth="100">
+                                    <HBox spacing="4" alignment="CENTER_LEFT">
+                                        <Label text="🩸" styleClass="premium-vital-icon-small"/>
+                                        <Label text="Sugar" styleClass="premium-vital-label-small"/>
+                                    </HBox>
+                                    <Label fx:id="lblBloodSugar" text="--" styleClass="premium-vital-value-small"/>
+                                    <Label text="mg/dL" styleClass="premium-vital-unit"/>
+                                    <Label fx:id="lblBloodSugarStatus" text="Not recorded" styleClass="premium-status-neutral-small"/>
+                                </VBox>
+                                
+                                <!-- Heart Rate -->
+                                <VBox styleClass="premium-vital-card-horizontal" spacing="4" prefWidth="100">
+                                    <HBox spacing="4" alignment="CENTER_LEFT">
+                                        <Label text="💓" styleClass="premium-vital-icon-small"/>
+                                        <Label text="Heart" styleClass="premium-vital-label-small"/>
+                                    </HBox>
+                                    <Label fx:id="lblHeartRate" text="--" styleClass="premium-vital-value-small"/>
+                                    <Label text="BPM" styleClass="premium-vital-unit"/>
+                                    <Label fx:id="lblHeartRateStatus" text="Not recorded" styleClass="premium-status-neutral-small"/>
+                                </VBox>
+                                
+                                <!-- Blood Pressure -->
+                                <VBox styleClass="premium-vital-card-horizontal" spacing="4" prefWidth="100">
+                                    <HBox spacing="4" alignment="CENTER_LEFT">
+                                        <Label text="🩺" styleClass="premium-vital-icon-small"/>
+                                        <Label text="BP" styleClass="premium-vital-label-small"/>
+                                    </HBox>
+                                    <Label fx:id="lblBloodPressure" text="--/--" styleClass="premium-vital-value-small"/>
+                                    <Label text="mmHg" styleClass="premium-vital-unit"/>
+                                    <Label fx:id="lblBloodPressureStatus" text="Not recorded" styleClass="premium-status-neutral-small"/>
+                                </VBox>
+                                
+                                <!-- Weight -->
+                                <VBox styleClass="premium-vital-card-horizontal" spacing="4" prefWidth="100">
+                                    <HBox spacing="4" alignment="CENTER_LEFT">
+                                        <Label text="⚖" styleClass="premium-vital-icon-small"/>
+                                        <Label text="Weight" styleClass="premium-vital-label-small"/>
+                                    </HBox>
+                                    <Label fx:id="lblWeight" text="--" styleClass="premium-vital-value-small"/>
+                                    <Label text="kg" styleClass="premium-vital-unit"/>
+                                    <Label fx:id="lblWeightStatus" text="Not recorded" styleClass="premium-status-neutral-small"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+
+                    <!-- BOTTOM ROW: Calendar & Profile -->
+                    <HBox spacing="20" alignment="TOP_LEFT">
+                        <!-- COMPACT CALENDAR - FIXED ALIGNMENT -->
+                        <VBox styleClass="premium-card" spacing="8" prefWidth="400">
+                            <padding><Insets top="15" right="15" bottom="15" left="15"/></padding>
+                            
+                            <!-- Calendar Header -->
+                            <HBox alignment="CENTER" spacing="10">
+                                <Button fx:id="btnPrevMonth" text="◀" styleClass="premium-calendar-nav-btn-compact"/>
+                                <Label fx:id="lblCalendarMonth" text="OCTOBER 2025" styleClass="premium-calendar-title-compact"/>
+                                <Button fx:id="btnNextMonth" text="▶" styleClass="premium-calendar-nav-btn-compact"/>
+                            </HBox>
+                            
+                            <!-- Calendar Grid - FIXED ALIGNMENT -->
+                            <VBox spacing="3">
+                                <!-- COMPACT Day Headers - FIXED -->
+                                <GridPane fx:id="calendarHeaderGrid" hgap="1" style="-fx-padding: 0 0 5 0;">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="14" minWidth="35" maxWidth="35"/>
+                                        <ColumnConstraints percentWidth="14" minWidth="35" maxWidth="35"/>
+                                        <ColumnConstraints percentWidth="14" minWidth="35" maxWidth="35"/>
+                                        <ColumnConstraints percentWidth="14" minWidth="35" maxWidth="35"/>
+                                        <ColumnConstraints percentWidth="14" minWidth="35" maxWidth="35"/>
+                                        <ColumnConstraints percentWidth="14" minWidth="35" maxWidth="35"/>
+                                        <ColumnConstraints percentWidth="14" minWidth="35" maxWidth="35"/>
+                                    </columnConstraints>
+                                </GridPane>
+                                
+                                <!-- Calendar Days -->
+                                <GridPane fx:id="calendarGrid" hgap="1" vgap="1" styleClass="premium-calendar-container-compact"/>
+                            </VBox>
+                            
+                            <!-- Today Label -->
+                            <Label fx:id="lblToday" text="Today: Thu, Oct 2" styleClass="premium-today-label-compact" 
+                                   style="-fx-padding: 8 0 0 0;"/>
+                        </VBox>
+
+                     <!-- PROFILE SECTION -->
+<VBox spacing="15" prefWidth="500">
+    <!-- PROFILE SUMMARY WITH CIRCULAR PHOTO -->
+    <VBox fx:id="profileSummaryPanel" styleClass="premium-card" spacing="12">
+        <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+        <Label fx:id="profileMessage" styleClass="premium-profile-message" visible="false"/>
+        
+        <HBox alignment="CENTER_LEFT" spacing="15">
+            <!-- Circular Profile Photo -->
+            <StackPane>
+                <ImageView fx:id="profileImageViewSmall" fitWidth="60" fitHeight="60" 
+                           style="-fx-background-radius: 30; -fx-border-radius: 30;"/>
+                <Circle radius="30" fill="transparent" stroke="#e2e8f0" strokeWidth="2"/>
+            </StackPane>
+            <VBox spacing="2">
+                <Label text="👤 Profile Summary" styleClass="premium-card-header"/>
+                <Label fx:id="lblSummaryNameValue" text="Allan Bah" styleClass="premium-form-value-compact"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="Edit" styleClass="premium-outline-btn" onAction="#showProfilePanel"/>
+        </HBox>
+                                <GridPane hgap="12" vgap="6" style="-fx-padding: 8 0 0 0;">
+                                    <columnConstraints>
+                                        <ColumnConstraints percentWidth="40"/>
+                                        <ColumnConstraints percentWidth="60"/>
+                                    </columnConstraints>
+                                    
+                                    <Label text="Date of Birth:" styleClass="premium-form-label-compact" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                    <Label fx:id="lblSummaryDOBValue" text="Apr 30, 2003" styleClass="premium-form-value-compact" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                    
+                                    <Label text="Gender:" styleClass="premium-form-label-compact" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+                                    <Label fx:id="lblSummaryGenderValue" text="Male" styleClass="premium-form-value-compact" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+                                    
+                                    <Label text="Blood Type:" styleClass="premium-form-label-compact" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                    <Label fx:id="lblSummaryBloodTypeValue" text="A+" styleClass="premium-form-value-compact" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                    
+                                    <Label text="Phone:" styleClass="premium-form-label-compact" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+                                    <Label fx:id="lblSummaryPhoneValue" text="76439273" styleClass="premium-form-value-compact" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+                                    
+                                    <Label text="Emergency Contact:" styleClass="premium-form-label-compact" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                    <Label fx:id="lblSummaryEmergencyValue" text="34140207" styleClass="premium-form-value-compact" GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                                    
+                                    <Label text="Address:" styleClass="premium-form-label-compact" GridPane.columnIndex="0" GridPane.rowIndex="5"/>
+                                    <Label fx:id="lblSummaryAddressValue" text="chinesefarm" styleClass="premium-form-value-compact" GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+                                </GridPane>
+                            </VBox>
+                             
+                            <!-- PROFILE COMPLETION PANEL -->
+                            <VBox fx:id="profileCompletionPanel" styleClass="premium-card" spacing="12" visible="false">
+                                <padding><Insets top="20" right="20" bottom="20" left="20"/></padding>
+                                <HBox alignment="CENTER_LEFT" spacing="10">
+                                    <Label text="👤 Complete Your Profile" styleClass="premium-card-header"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                </HBox>
+                                <Label text="Please complete your profile to get personalized care and better healthcare experience." 
+                                       styleClass="premium-profile-message"/>
+                                <HBox spacing="10" alignment="CENTER_LEFT" style="-fx-padding: 8 0 0 0;">
+                                    <Button text="Complete Profile" styleClass="premium-primary-btn" onAction="#showProfilePanel"/>
+                                    <Label text="It only takes 2 minutes!" styleClass="premium-profile-hint"/>
+                                </HBox>
+                            </VBox>
+                        </VBox>
+                    </HBox>
+
+<!-- QUICK ACTIONS - UPDATED WITH STYLED LOGOUT -->
+<VBox styleClass="premium-card" spacing="12">
+    <padding><Insets top="18" right="18" bottom="18" left="18"/></padding>
+    <Label text="⚡ Quick Actions" styleClass="premium-card-header"/>
+    <HBox spacing="15" alignment="CENTER_LEFT" style="-fx-padding: 5 0 0 0;">
+        <Button text="📋 Update Profile" styleClass="premium-action-btn-wide" onAction="#showProfilePanel"/>
+        <Button text="💊 View Medications" styleClass="premium-action-btn-wide" onAction="#showMedicationPanel"/>
+        <Button text="📅 Book Appointment" styleClass="premium-action-btn-wide" onAction="#showAppointmentPanel"/>
+        <Button text="📨 Doctor Messages" styleClass="premium-action-btn-wide" onAction="#showMessagesPanel"/>
+        <Button text="🚪 Logout" styleClass="logout-btn-outline" onAction="#logout"/>
+        <Button text="Cancel Appointment" onAction="#showCancelAppointment" styleClass="cancel-btn" />
+    </HBox>
+</VBox>
+                </VBox>
+            </ScrollPane>
+
+<!-- ===== PREMIUM PROFILE PANEL ===== -->
+<ScrollPane fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" 
+           fx:id="profilePanel" visible="false"
+           style="-fx-background: transparent; -fx-border-color: transparent;">
+    
+    <VBox spacing="0" style="-fx-background-color: #f8fafc;" minWidth="1200">
+        
+        <!-- Premium Header - Matching Appointment Panel -->
+        <HBox style="-fx-background-color: #1e40af; -fx-padding: 20;" 
+              spacing="15" alignment="CENTER_LEFT">
+            <Button text="← Dashboard" styleClass="back-btn" onAction="#showHomePanel"/>
+            <VBox spacing="2">
+                <Label text="👤 My Profile" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <Label text="Manage your personal information and health details" style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 14px;"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+        </HBox>
+
+        <!-- Main Content -->
+        <VBox spacing="25" style="-fx-padding: 30; -fx-background-color: #f8fafc;" alignment="TOP_CENTER">
+            
+            <!-- ===== VIEW MODE ===== -->
+            <VBox fx:id="profileViewGrid" visible="true" spacing="25" alignment="TOP_CENTER">
+                
+                <!-- Profile Header with Photo -->
+                <HBox spacing="25" alignment="TOP_CENTER">
+                    
+<!-- Profile Photo Card - FIXED CIRCULAR IMAGE -->
+<VBox styleClass="premium-card" spacing="15" prefWidth="350" prefHeight="300" alignment="CENTER">
+    <padding><Insets top="30" right="25" bottom="30" left="25"/></padding>
+
+    <!-- CORRECTED: StackPane with Circle clip properly defined for ImageView -->
+    <StackPane alignment="CENTER" prefWidth="100" prefHeight="100">
+        <ImageView fx:id="profileImageView"
+                   fitWidth="100" fitHeight="100"
+                   preserveRatio="false"
+                   pickOnBounds="true"
+                   cache="true">
+            <!-- Correct way to define a clip in FXML -->
+            <clip>
+                <Circle radius="50" centerX="50" centerY="50"/>
+            </clip>
+        </ImageView>
+        <!-- This Circle provides the visible stroke/border -->
+        <Circle radius="50" fill="transparent" stroke="#e2e8f0" strokeWidth="2"/>
+    </StackPane>
+
+    <!-- Name -->
+    <Label fx:id="lblName" text="Allan Bah"
+           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #1e293b; -fx-text-alignment: center;"/>
+
+    <!-- Patient ID -->
+    <Label text="Patient ID: P-4"
+           style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+
+    <!-- Update Button -->
+    <Button text="📷 Update Photo" styleClass="premium-outline-btn" onAction="#uploadProfileImage"
+            prefWidth="140"/>
+</VBox>
+                       
+              <!-- Quick Stats Card -->
+                    <VBox styleClass="premium-card" spacing="15" prefWidth="350" prefHeight="300">
+                        <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+                        
+                        <Label text="📊 Profile Completion" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                        
+                        <VBox spacing="12">
+                            <!-- Completion Progress -->
+                            <VBox spacing="8">
+                                <HBox alignment="CENTER_LEFT">
+                                    <Label text="Profile Status:" style="-fx-font-weight: 600; -fx-text-fill: #475569;"/>
+                                    <Region HBox.hgrow="ALWAYS"/>
+                                    <Label fx:id="lblProfileStatus" text="Complete" style="-fx-text-fill: #059669; -fx-font-weight: bold;"/>
+                                </HBox>
+                                <ProgressBar progress="1.0" prefHeight="8" styleClass="health-goal-progress"/>
+                            </VBox>
+                            
+                            <!-- Member Since -->
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="📅" style="-fx-font-size: 16px;"/>
+                                <VBox spacing="2">
+                                    <Label text="Member Since" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                    <Label text="Jan 2024" style="-fx-text-fill: #1e293b; -fx-font-weight: 600;"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <!-- Last Updated -->
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="🔄" style="-fx-font-size: 16px;"/>
+                                <VBox spacing="2">
+                                    <Label text="Last Updated" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                    <Label text="Today" style="-fx-text-fill: #1e293b; -fx-font-weight: 600;"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Personal & Contact Information Cards -->
+                <HBox spacing="25" alignment="TOP_CENTER">
+                    <!-- Personal Information Card -->
+                    <VBox styleClass="premium-card" spacing="15" prefWidth="350">
+                        <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+                        
+                        <Label text="👤 Personal Information" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                        
+                        <VBox spacing="12">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="🎂" style="-fx-font-size: 16px;"/>
+                                <VBox spacing="2">
+                                    <Label text="Date of Birth" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                    <Label fx:id="lblDOB" text="Not set" style="-fx-text-fill: #1e293b; -fx-font-weight: 600;"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="⚧" style="-fx-font-size: 16px;"/>
+                                <VBox spacing="2">
+                                    <Label text="Gender" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                    <Label fx:id="lblGender" text="Not set" style="-fx-text-fill: #1e293b; -fx-font-weight: 600;"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="🩸" style="-fx-font-size: 16px;"/>
+                                <VBox spacing="2">
+                                    <Label text="Blood Type" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                    <Label fx:id="lblBloodType" text="Not set" style="-fx-text-fill: #1e293b; -fx-font-weight: 600;"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+
+                    <!-- Contact Information Card -->
+                    <VBox styleClass="premium-card" spacing="15" prefWidth="350">
+                        <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+                        
+                        <Label text="📞 Contact Information" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                        
+                        <VBox spacing="12">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="📱" style="-fx-font-size: 16px;"/>
+                                <VBox spacing="2">
+                                    <Label text="Phone Number" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                    <Label fx:id="lblPhone" text="Not set" style="-fx-text-fill: #1e293b; -fx-font-weight: 600;"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="🚨" style="-fx-font-size: 16px;"/>
+                                <VBox spacing="2">
+                                    <Label text="Emergency Contact" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                    <Label fx:id="lblEmergency" text="Not set" style="-fx-text-fill: #1e293b; -fx-font-weight: 600;"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="🏠" style="-fx-font-size: 16px;"/>
+                                <VBox spacing="2">
+                                    <Label text="Address" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                    <Label fx:id="lblAddress" text="Not set" style="-fx-text-fill: #1e293b; -fx-font-weight: 600; -fx-wrap-text: true;"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </VBox>
+                </HBox>
+
+                <!-- Health Information Card -->
+                <VBox styleClass="premium-card" spacing="15" prefWidth="725">
+                    <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+                    
+                    <Label text="❤ Health Information" style="-fx-font-size: 18px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                    
+                    <HBox spacing="40" alignment="CENTER_LEFT">
+                        <VBox spacing="12">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="⚖" style="-fx-font-size: 16px;"/>
+                                <VBox spacing="2">
+                                    <Label text="Weight" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                    <Label fx:id="lblWeightProfile" text="-- kg" style="-fx-text-fill: #1e293b; -fx-font-weight: 600;"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="📏" style="-fx-font-size: 16px;"/>
+                                <VBox spacing="2">
+                                    <Label text="Height" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                    <Label fx:id="lblHeightProfile" text="-- cm" style="-fx-text-fill: #1e293b; -fx-font-weight: 600;"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                        
+                        <VBox spacing="12">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="🩺" style="-fx-font-size: 16px;"/>
+                                <VBox spacing="2">
+                                    <Label text="Last Checkup" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                    <Label text="Not recorded" style="-fx-text-fill: #1e293b; -fx-font-weight: 600;"/>
+                                </VBox>
+                            </HBox>
+                            
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Label text="💊" style="-fx-font-size: 16px;"/>
+                                <VBox spacing="2">
+                                    <Label text="Allergies" style="-fx-text-fill: #64748b; -fx-font-size: 12px;"/>
+                                    <Label text="None recorded" style="-fx-text-fill: #1e293b; -fx-font-weight: 600;"/>
+                                </VBox>
+                            </HBox>
+                        </VBox>
+                    </HBox>
+                </VBox>
+
+                <!-- Edit Button -->
+                <HBox spacing="15" alignment="CENTER" style="-fx-padding: 10 0 0 0;">
+                    <Button fx:id="btnEditProfile" text="✏ Edit Profile" 
+                            styleClass="premium-primary-btn" onAction="#switchToEditMode"
+                            prefWidth="200" prefHeight="40"/>
+                </HBox>
+            </VBox>
+
+            <!-- ===== EDIT MODE ===== -->
+            <VBox fx:id="profileEditGrid" styleClass="premium-card" spacing="20" 
+                  visible="false" prefWidth="1100">
+                <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+                
+                <Label text="✏ Edit Profile Details" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                
+                <GridPane hgap="20" vgap="15">
+                    <columnConstraints>
+                        <ColumnConstraints percentWidth="25" halignment="RIGHT"/>
+                        <ColumnConstraints percentWidth="25"/>
+                        <ColumnConstraints percentWidth="25" halignment="RIGHT"/>
+                        <ColumnConstraints percentWidth="25"/>
+                    </columnConstraints>
+                    
+                    <!-- Row 1 -->
+                    <Label text="Full Name *" style="-fx-font-weight: 600; -fx-text-fill: #374151;" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtFullName" styleClass="premium-input" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                    
+                    <Label text="Date of Birth *" style="-fx-font-weight: 600; -fx-text-fill: #374151;" GridPane.rowIndex="0" GridPane.columnIndex="2"/>
+                    <DatePicker fx:id="dpDOB" styleClass="premium-datepicker" GridPane.rowIndex="0" GridPane.columnIndex="3"/>
+                    
+                    <!-- Row 2 -->
+                    <Label text="Gender *" style="-fx-font-weight: 600; -fx-text-fill: #374151;" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+                    <ComboBox fx:id="cbGender" styleClass="premium-combo" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                    
+                    <Label text="Blood Type" style="-fx-font-weight: 600; -fx-text-fill: #374151;" GridPane.rowIndex="1" GridPane.columnIndex="2"/>
+                    <ComboBox fx:id="cbBloodType" styleClass="premium-combo" GridPane.rowIndex="1" GridPane.columnIndex="3"/>
+                    
+                    <!-- Row 3 -->
+                    <Label text="Phone *" style="-fx-font-weight: 600; -fx-text-fill: #374151;" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtPhone" styleClass="premium-input" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                    
+                    <Label text="Emergency Contact *" style="-fx-font-weight: 600; -fx-text-fill: #374151;" GridPane.rowIndex="2" GridPane.columnIndex="2"/>
+                    <TextField fx:id="txtEmergency" styleClass="premium-input" GridPane.rowIndex="2" GridPane.columnIndex="3"/>
+                    
+                    <!-- Row 4 -->
+                    <Label text="Weight (kg)" style="-fx-font-weight: 600; -fx-text-fill: #374151;" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtWeight" styleClass="premium-input" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                    
+                    <Label text="Height (cm)" style="-fx-font-weight: 600; -fx-text-fill: #374151;" GridPane.rowIndex="3" GridPane.columnIndex="2"/>
+                    <TextField fx:id="txtHeight" styleClass="premium-input" GridPane.rowIndex="3" GridPane.columnIndex="3"/>
+                    
+                    <!-- Row 5 -->
+                    <Label text="Address *" style="-fx-font-weight: 600; -fx-text-fill: #374151;" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
+                    <TextField fx:id="txtAddress" styleClass="premium-input" GridPane.rowIndex="4" GridPane.columnIndex="1" GridPane.columnSpan="3"/>
+                </GridPane>
+                
+                <!-- Action Buttons -->
+                <HBox spacing="15" alignment="CENTER_RIGHT" style="-fx-padding: 20 0 0 0;">
+                    <Button fx:id="btnCancelEdit" text="❌ Cancel" styleClass="premium-form-btn-secondary" onAction="#switchToViewMode"/>
+                    <Button fx:id="btnSaveProfile" text="💾 Save Changes" styleClass="premium-form-btn" onAction="#saveProfile"/>
+                </HBox>
+            </VBox>
+        </VBox>
+    </VBox>
+</ScrollPane>
+        
+           <!-- ===== PREMIUM APPOINTMENT PANEL ===== -->
+<ScrollPane fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" 
+           fx:id="appointmentPanel" visible="false"
+           style="-fx-background: transparent; -fx-border-color: transparent;">
+    <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: transparent;" minWidth="1200">
+        
+        <!-- Header -->
+        <HBox style="-fx-background-color: #1e40af; -fx-padding: 20; -fx-background-radius: 12 12 0 0;" 
+              spacing="15" alignment="CENTER_LEFT">
+            <VBox spacing="2">
+                <Label text="📅 Appointments" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <Label text="Book new appointments and manage your scheduled visits" style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 14px;"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="← Dashboard" styleClass="back-btn" onAction="#showHomePanel"/>
+        </HBox>
+
+        <!-- Main Content - Side by Side Layout -->
+        <HBox spacing="20" alignment="TOP_LEFT" VBox.vgrow="ALWAYS">
+            
+            <!-- Book New Appointment - Left Panel -->
+            <VBox styleClass="form-section" spacing="20" prefWidth="500">
+                <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+                
+                <Label text="🎯 Book New Appointment" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                
+                <VBox spacing="18" style="-fx-padding: 10 0 0 0;">
+                    <!-- Department -->
+                    <VBox spacing="6">
+                        <Label text="Department *" style="-fx-font-weight: 600; -fx-text-fill: #374151; -fx-font-size: 14px;"/>
+                        <ComboBox fx:id="cbDepartment" styleClass="premium-combo" promptText="Select department"/>
+                    </VBox>
+                    
+                    <!-- Date & Time Row -->
+                    <HBox spacing="15">
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Appointment Date *" style="-fx-font-weight: 600; -fx-text-fill: #374151; -fx-font-size: 14px;"/>
+                            <DatePicker fx:id="dateAppointment" styleClass="premium-datepicker"/>
+                        </VBox>
+                        <VBox spacing="6" HBox.hgrow="ALWAYS">
+                            <Label text="Preferred Time *" style="-fx-font-weight: 600; -fx-text-fill: #374151; -fx-font-size: 14px;"/>
+                            <ComboBox fx:id="cbTimeSlot" styleClass="premium-combo" promptText="Select time slot"/>
+                        </VBox>
+                    </HBox>
+                    
+                    <!-- Reason -->
+                    <VBox spacing="6">
+                        <Label text="Reason for Visit *" style="-fx-font-weight: 600; -fx-text-fill: #374151; -fx-font-size: 14px;"/>
+                        <TextField fx:id="txtReason" styleClass="premium-input" promptText="Briefly describe the reason for your visit"/>
+                    </VBox>
+                </VBox>
+                
+                <!-- Action Buttons -->
+                <HBox spacing="12" style="-fx-padding: 20 0 0 0;" alignment="CENTER_RIGHT">
+                    <Button text="Clear Form" styleClass="premium-form-btn-secondary" onAction="#clearAppointmentForm"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="📅 Book Appointment" styleClass="premium-form-btn" onAction="#bookAppointment"/>
+                </HBox>
+            </VBox>
+
+            <!-- Existing Appointments - Right Panel -->
+            <VBox styleClass="form-section" spacing="15" VBox.vgrow="ALWAYS">
+                <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+                
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <Label text="📋 Your Appointments" style="-fx-font-size: 20px; -fx-font-weight: bold; -fx-text-fill: #1e293b;"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Label fx:id="lblAppointmentCount" text="0 appointments" style="-fx-text-fill: #64748b; -fx-font-size: 13px;"/>
+                </HBox>
+                 
+                 <HBox spacing="10" alignment="CENTER_LEFT">
+    <Label text="Appointments" style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+  <Button text="Hide Cancelled" onAction="#toggleAppointmentFilter" styleClass="filter-btn hide-btn" 
+        fx:id="btnAppointmentFilter"/>
+</HBox>
+                <!-- Appointments List with Scroll -->
+                <ScrollPane fitToWidth="true" hbarPolicy="NEVER" vbarPolicy="AS_NEEDED" 
+                           style="-fx-background: transparent; -fx-border-color: transparent;"
+                           VBox.vgrow="ALWAYS">
+                    <VBox fx:id="appointmentCardsContainer" spacing="12" style="-fx-padding: 5 0;"/>
+                </ScrollPane>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>
+            <!-- ===== MEDICATIONS PANEL ===== -->
+            <ScrollPane fitToWidth="true" fx:id="medicationPanel" visible="false"
+                       style="-fx-background: transparent; -fx-border-color: transparent;">
+                <VBox spacing="20" style="-fx-padding: 20; -fx-background-color: transparent;" minWidth="1200">
+                    <VBox styleClass="modern-card">
+                        <padding><Insets top="25" right="25" bottom="25" left="25"/></padding>
+                        <Label text="💊 Medications" styleClass="section-header"/>
+                        <Label text="Medications feature coming soon!" styleClass="empty-state" style="-fx-padding: 40; -fx-alignment: center;"/>
+                    </VBox>
+                </VBox>
+            </ScrollPane>
+            <!-- ===== MESSAGES PANEL ===== -->
+<ScrollPane fitToWidth="true" hbarPolicy="AS_NEEDED" vbarPolicy="AS_NEEDED" 
+           fx:id="messagesPanel" visible="false"
+           styleClass="messages-panel"
+           style="-fx-background: transparent; -fx-border-color: transparent;">
+    
+    <VBox spacing="0" style="-fx-background-color: transparent;" minWidth="1200">
+        
+        <!-- Messages Header -->
+        <HBox style="-fx-background-color: #1e40af; -fx-padding: 20;" spacing="15" alignment="CENTER_LEFT">
+            <Button text="← Back to Dashboard" styleClass="back-btn" onAction="#showHomePanel"/>
+            <VBox spacing="2">
+                <Label text="📨 Doctor Messages" style="-fx-text-fill: white; -fx-font-size: 24px; -fx-font-weight: bold;"/>
+                <Label text="All your messages from doctors in one place" style="-fx-text-fill: rgba(255,255,255,0.9); -fx-font-size: 14px;"/>
+            </VBox>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Button text="🔄 Refresh" styleClass="toolbar-btn" onAction="#refreshMessages"/>
+            <Button text="✓ Mark All Read" styleClass="toolbar-btn" onAction="#markAllMessagesAsRead"/>
+        </HBox>
+
+        <!-- Search Bar -->
+        <HBox style="-fx-background-color: #f8fafc; -fx-border-color: #e2e8f0; -fx-border-width: 0 0 1 0; -fx-padding: 15 20;" 
+              spacing="10" alignment="CENTER_LEFT">
+            <TextField fx:id="messageSearchField" promptText="🔍 Search messages..." 
+                      styleClass="message-search"
+                      onKeyReleased="#searchMessages"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="💬 Your Messages" style="-fx-text-fill: #475569; -fx-font-weight: bold; -fx-font-size: 14px;"/>
+        </HBox>
+
+        <!-- Main Content Area -->
+        <HBox spacing="0" VBox.vgrow="ALWAYS">
+            
+            <!-- Messages List -->
+            <VBox style="-fx-background-color: white; -fx-border-color: #e2e8f0; -fx-border-width: 0 1 0 0; -fx-pref-width: 400;">
+                <ListView fx:id="messagesListView" 
+                         styleClass="messages-list"
+                         VBox.vgrow="ALWAYS"/>
+            </VBox>
+
+            <!-- Message Detail Panel -->
+            <VBox fx:id="messageDetailPanel" styleClass="message-detail-panel" 
+                  spacing="15" prefWidth="600" 
+                  style="-fx-padding: 25; -fx-alignment: top-left;">
+                
+                <VBox spacing="8">
+                    <Label fx:id="lblDetailDoctorName" text="Dr. Sana" 
+                           style="-fx-font-weight: bold; -fx-font-size: 18px; -fx-text-fill: #0369a1;"/>
+                    <Label fx:id="lblDetailMessageDate" text="Monday, October 2, 2024 at 2:30 PM" 
+                           style="-fx-text-fill: #64748b; -fx-font-size: 13px;"/>
+                </VBox>
+
+                <Separator style="-fx-background-color: #e2e8f0;"/>
+
+                <VBox spacing="10" VBox.vgrow="ALWAYS">
+                    <Label text="Message:" style="-fx-font-weight: bold; -fx-text-fill: #475569;"/>
+                    <TextArea fx:id="lblDetailMessageText" 
+                             style="-fx-background-color: transparent; -fx-border-color: transparent; -fx-text-fill: #374151; -fx-font-size: 14px;"
+                             wrapText="true" editable="false"
+                             VBox.vgrow="ALWAYS"/>
+                </VBox>
+
+                <!-- Action Buttons -->
+                <HBox spacing="10" alignment="CENTER_RIGHT" style="-fx-padding: 15 0 0 0;">
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <Button text="📋 Reply via Appointment" styleClass="premium-outline-btn"/>
+                    <Button text="📞 Contact Clinic" styleClass="premium-primary-btn"/>
+                </HBox>
+            </VBox>
+        </HBox>
+    </VBox>
+</ScrollPane>
+        </StackPane>
+    </center>
+
+</BorderPane>

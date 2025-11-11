@@ -1,0 +1,108 @@
+/* Root background - adjusted to match the FXML's ImageView */
+.background-image {
+    -fx-image: url("../images/signup_bg.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center;
+}
+
+/* Glass panel effect */
+.glass-panel {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-background-radius: 20;
+    -fx-padding: 30;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.5), 20, 0, 0, 5);
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 20;
+}
+
+/* Title label */
+.title-label {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-padding: 0 0 20px 0;
+}
+
+/* Text fields and Password fields */
+.input-field {
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-background-radius: 10;
+    -fx-padding: 12;
+    -fx-font-size: 16px;
+    -fx-text-fill: white;
+    -fx-prompt-text-fill: rgba(255, 255, 255, 0.5);
+    -fx-border-color: rgba(255, 255, 255, 0.2);
+    -fx-border-width: 1;
+    -fx-border-radius: 10;
+}
+
+/* Focus effect for input fields */
+.input-field:focused {
+    -fx-border-color: #5d5dff;
+    -fx-background-color: rgba(255, 255, 255, 0.15);
+}
+
+/* HBox containing input + eye icon */
+.hbox-password {
+    -fx-alignment: CENTER_LEFT;
+    -fx-spacing: 5;
+}
+
+/* Eye icon style */
+.font-icon {
+    -fx-cursor: hand;
+    -fx-font-size: 16px;
+    -fx-text-fill: rgba(255, 255, 255, 0.7);
+    -fx-padding: 0 5 0 5;
+}
+
+.font-icon:hover {
+    -fx-text-fill: #ffffff;
+}
+
+/* Signup button */
+.signup-button {
+    -fx-background-color: #5d5dff;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 18px;
+    -fx-background-radius: 10;
+    -fx-padding: 15 30;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.2), 5, 0, 0, 2);
+    -fx-pref-width: 250px;
+    -fx-max-width: infinity;
+}
+
+.signup-button:hover {
+    -fx-background-color: #4a4ad3;
+}
+
+/* Login text */
+.login-text {
+    -fx-text-fill: rgba(255, 255, 255, 0.7);
+    -fx-font-size: 14px;
+}
+
+/* Login link button */
+.login-link-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #5d5dff;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+    -fx-padding: 0;
+}
+
+.login-link-button:hover {
+    -fx-underline: true;
+}
+
+/* Status label */
+.status-label {
+    -fx-text-fill: yellow;
+    -fx-font-size: 14px;
+    -fx-padding: 10 0 0 0;
+}

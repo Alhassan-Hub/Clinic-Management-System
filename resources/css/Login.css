@@ -1,0 +1,123 @@
+/* Background styling */
+.background-image {
+    -fx-opacity: 1.0;
+}
+
+/* Glass panel effect - MORE TRANSPARENT like your image */
+.glass-panel {
+    -fx-background-color: rgba(255, 255, 255, 0.15); /* More transparent */
+    -fx-background-radius: 15;
+    -fx-border-radius: 15;
+    -fx-border-color: rgba(255, 255, 255, 0.3);
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 15, 0, 0, 0);
+    -fx-background-insets: 0;
+}
+
+/* Title styling - WHITE TEXT like your image */
+.title-label {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+.subtitle-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: rgba(255, 255, 255, 0.8);
+    -fx-font-family: "Segoe UI", sans-serif;
+    -fx-padding: 0 0 10 0;
+}
+
+/* Field labels - WHITE */
+.field-label {
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-font-family: "Segoe UI", sans-serif;
+}
+
+/* Input fields - TRANSPARENT BACKGROUND */
+.input-field {
+    -fx-pref-width: 280px;
+    -fx-pref-height: 45px;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: rgba(255, 255, 255, 0.5);
+    -fx-border-width: 1.5;
+    -fx-padding: 0 15 0 15;
+    -fx-font-size: 14px;
+    -fx-background-color: rgba(255, 255, 255, 0.1);
+    -fx-text-fill: white;
+}
+
+.input-field:focused {
+    -fx-border-color: rgba(255, 255, 255, 0.8);
+    -fx-background-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Set prompt text color to light gray */
+.input-field .prompt-text {
+    -fx-fill: rgba(255, 255, 255, 0.6);
+}
+
+/* Login button - BLUE BACKGROUND with WHITE TEXT (like your image) */
+.login-button {
+    -fx-pref-width: 280px;
+    -fx-pref-height: 45px;
+    -fx-background-color: #3498db; /* BLUE background */
+    -fx-text-fill: white; /* WHITE text */
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(52, 152, 219, 0.4), 5, 0, 0, 0);
+}
+
+.login-button:hover {
+    -fx-background-color: #2980b9; /* Darker blue on hover */
+    -fx-effect: dropshadow(three-pass-box, rgba(52, 152, 219, 0.6), 8, 0, 0, 0);
+}
+
+.login-button:pressed {
+    -fx-background-color: #21618c; /* Even darker blue when pressed */
+}
+
+/* Sign Up button - BLUE TEXT (like your image) */
+.link-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #3498db; /* BLUE text */
+    -fx-border-width: 0;
+    -fx-cursor: hand;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+    -fx-padding: 0;
+}
+
+.link-button:hover {
+    -fx-text-fill: #2980b9; /* Darker blue on hover */
+    -fx-underline: true;
+}
+
+.link-text {
+    -fx-text-fill: rgba(255, 255, 255, 0.8);
+    -fx-font-size: 14px;
+}
+
+/* Status label */
+.status-label {
+    -fx-text-fill: #ffeb3b;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* Eye icon - WHITE */
+.eye-icon {
+    -fx-fill: rgba(255, 255, 255, 0.7);
+    -fx-cursor: hand;
+}
+
+.eye-icon:hover {
+    -fx-fill: white;
+}
