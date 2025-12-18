@@ -48,6 +48,8 @@ import javafx.scene.Parent;
 import javafx.scene.Node;
 import javafx.stage.Stage;
 import javafx.fxml.FXMLLoader;
+import com.cms.services.ApiService;
+
 public class PatientDashboardController implements Initializable {
 
     // Navigation
@@ -1681,52 +1683,69 @@ private void setupNavigation() {
     }
 
     @FXML
-private void bookAppointment() {
-    if (!validateAppointmentForm()) return;
-    
-    try (Connection conn = DatabaseConnection.getConnection()) {
-        // FIRST: Get a doctor for the selected department
-        String doctorSql = "SELECT TOP 1 DoctorID FROM Doctors WHERE Specialty LIKE ? OR Availability IS NOT NULL";
-        PreparedStatement doctorStmt = conn.prepareStatement(doctorSql);
-        doctorStmt.setString(1, "%" + cbDepartment.getValue() + "%");
-        ResultSet doctorRs = doctorStmt.executeQuery();
+    private void bookAppointment() {
+        // 1. Validate inputs
+        if (!validateAppointmentForm()) return;
         
-        int doctorId = 1; // Default to Dr. Sana if no specific doctor found
-        if (doctorRs.next()) {
-            doctorId = doctorRs.getInt("DoctorID");
+        int doctorId = 1; // Default
+        
+        // ---------------------------------------------------------
+        // PART 1: SQL LOOKUP (Keep this)
+        // ---------------------------------------------------------
+        try (Connection conn = DatabaseConnection.getConnection()) {
+            String doctorSql = "SELECT TOP 1 DoctorID FROM Doctors WHERE Specialty LIKE ? OR Availability IS NOT NULL";
+            PreparedStatement doctorStmt = conn.prepareStatement(doctorSql);
+            doctorStmt.setString(1, "%" + cbDepartment.getValue() + "%");
+            ResultSet doctorRs = doctorStmt.executeQuery();
+            
+            if (doctorRs.next()) {
+                doctorId = doctorRs.getInt("DoctorID");
+            }
+        } catch (SQLException ex) {
+            ex.printStackTrace();
+            System.out.println("Could not auto-assign doctor via SQL. Using default.");
         }
         
-        // NOW create appointment WITH DoctorID
-        PreparedStatement ps = conn.prepareStatement(
-            "INSERT INTO Appointments (PatientID, DoctorID, AppointmentDate, Department, TimeSlot, Reason, Status) " +
-            "VALUES (?, ?, ?, ?, ?, ?, 'Pending')"
-        );
-        
-        LocalDate appointmentDate = dateAppointment.getValue();
-        String timeSlot = cbTimeSlot.getValue();
-        LocalDateTime appointmentDateTime = appointmentDate.atTime(getTimeFromSlot(timeSlot));
-        
-        ps.setInt(1, patientID);
-        ps.setInt(2, doctorId); // ADD THIS LINE - Set the DoctorID
-        ps.setTimestamp(3, Timestamp.valueOf(appointmentDateTime));
-        ps.setString(4, cbDepartment.getValue());
-        ps.setString(5, cbTimeSlot.getValue());
-        ps.setString(6, txtReason.getText().trim());
-        
-        int rowsAffected = ps.executeUpdate();
-        
-        if (rowsAffected > 0) {
-            showAlert("Success", "Appointment booked successfully with Dr. Sana! We'll confirm shortly.");
-            clearAppointmentForm();
-            loadDashboardData();
-            showHomePanel();
+        // ---------------------------------------------------------
+       // 2. PREPARE DATA
+        try {
+            LocalDate appointmentDate = dateAppointment.getValue();
+            String timeSlot = cbTimeSlot.getValue();   
+            String department = cbDepartment.getValue(); 
+            
+            // CHANGE THIS LINE: Make sure the variable is named 'reason'
+            String reason = txtReason.getText().trim();
+            
+            LocalDateTime appointmentDateTime = appointmentDate.atTime(getTimeFromSlot(timeSlot));
+            String apiDate = appointmentDateTime.toString(); 
+            if (apiDate.length() == 16) apiDate += ":00"; 
+
+            // 3. SEND TO API
+            System.out.println("Sending to API..."); 
+
+            boolean success = com.cms.services.ApiService.bookAppointment(
+                doctorId, 
+                apiDate, 
+                reason,    // Now this matches the variable above!
+                timeSlot, 
+                department
+            );
+            
+            if (success) {
+                showAlert("Success", "Appointment Booked! Check your email for confirmation.");
+                clearAppointmentForm();
+                
+                // Refresh UI
+                loadDashboardData(); 
+                showHomePanel();
+            } else {
+                showAlert("Error", "Failed to book appointment via server.");
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            showAlert("Error", "An unexpected error occurred: " + e.getMessage());
         }
-        
-    } catch (SQLException ex) {
-        ex.printStackTrace();
-        showAlert("Error", "Failed to book appointment: " + ex.getMessage());
     }
-}
     private LocalTime getTimeFromSlot(String timeSlot) {
         if (timeSlot.contains("Morning")) {
             return LocalTime.of(9, 0);

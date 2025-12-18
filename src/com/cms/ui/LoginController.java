@@ -5,16 +5,13 @@
 
 package com.cms.ui;
 
-import com.cms.db.DatabaseConnection;
+
+// --- NEW API IMPORT ADDED ---
+import com.cms.services.ApiService;
+
 import com.cms.MainApp;
 import com.cms.controllers.DoctorDashboardController;
 import java.net.URL;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
-import java.sql.Connection;
-import java.sql.PreparedStatement;
-import java.sql.ResultSet;
-import java.sql.SQLException;
 import java.util.ResourceBundle;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -33,7 +30,7 @@ import org.kordamp.ikonli.fontawesome5.FontAwesomeSolid;
 public class LoginController implements Initializable {
 
     @FXML
-    private TextField txtUsername;
+    private TextField txtUsername; // This accepts Email or Username
     @FXML
     private PasswordField txtPassword;
     @FXML
@@ -69,56 +66,51 @@ public class LoginController implements Initializable {
 
     @FXML
     private void handleLogin() {
-        String username = txtUsername.getText().trim();
+        String usernameOrEmail = txtUsername.getText().trim();
         String password = txtPassword.getText().trim();
 
-        if (username.isEmpty() || password.isEmpty()) {
+        if (usernameOrEmail.isEmpty() || password.isEmpty()) {
             lblStatus.setText("Please enter username and password");
             return;
         }
+        
+        lblStatus.setText("Connecting to server...");
 
-        try (Connection conn = DatabaseConnection.getConnection()) {
-            String sql = "SELECT UserID, PasswordHash, Role, LinkedID FROM Users WHERE Username=? OR Email=?";
-            PreparedStatement stmt = conn.prepareStatement(sql);
-            stmt.setString(1, username);
-            stmt.setString(2, username);
-            ResultSet rs = stmt.executeQuery();
+        // ============================================================
+        // 🚀 NEW API LOGIN LOGIC
+        // ============================================================
+        // We assume the user types their Email/Username. 
+        // The API takes "email" and "password".
+        boolean success = ApiService.login(usernameOrEmail, password);
 
-            if (rs.next()) {
-                String storedHash = rs.getString("PasswordHash");
-                String role = rs.getString("Role");
-                int userId = rs.getInt("UserID");
-                int linkedId = rs.getInt("LinkedID");
+        if (success) {
+            lblStatus.setText("Login successful!");
 
-                if (storedHash.equals(hashPassword(password))) {
-                    lblStatus.setText("Login successful!");
-                    
-                    // ✅ SESSION LINES ARE ACTIVE (since you have Session class)
-                    Session.setUserId(userId);
-                    Session.setRole(role);
-                    Session.setLinkedId(linkedId);
+            // 1. GET DATA FROM API SERVICE
+            // The ApiService stored these variables automatically when login succeeded
+            String role = ApiService.CURRENT_ROLE;
+            int linkedId = ApiService.CURRENT_LINKED_ID;
+            
+            // 2. UPDATE SESSION
+            // Note: The API currently doesn't send 'UserID' (Primary Key of Users table), 
+            // but it sends 'LinkedID' (PatientID/DoctorID) which is what you actually need.
+            Session.setRole(role);
+            Session.setLinkedId(linkedId);
+            
+            // We set UserID to 0 or LinkedID for now to prevent crashes if Session needs it.
+            Session.setUserId(linkedId); 
 
-                    // Redirect based on role
-if ("Patient".equalsIgnoreCase(role)) {
-    openPatientDashboard();
-} else if ("Doctor".equalsIgnoreCase(role)) {
-    openDoctorDashboard();
-} else {
-    lblStatus.setText("Unauthorized role: " + role);
-}
-                } else {
-                    lblStatus.setText("Invalid username or password");
-                }
+            // 3. REDIRECT BASED ON ROLE
+            if ("Patient".equalsIgnoreCase(role)) {
+                openPatientDashboard();
+            } else if ("Doctor".equalsIgnoreCase(role)) {
+                openDoctorDashboard();
             } else {
-                lblStatus.setText("Invalid username or password");
+                lblStatus.setText("Unauthorized role: " + role);
             }
 
-        } catch (SQLException e) {
-            lblStatus.setText("Database error: " + e.getMessage());
-            e.printStackTrace();
-        } catch (Exception e) {
-            lblStatus.setText("Error: " + e.getMessage());
-            e.printStackTrace();
+        } else {
+            lblStatus.setText("Invalid username or password");
         }
     }
 
@@ -132,96 +124,70 @@ if ("Patient".equalsIgnoreCase(role)) {
         }
     }
 
-    private String hashPassword(String password) {
+    // --- OLD PASSWORD HASHING METHOD REMOVED ---
+    // The Backend API now handles checking the hash. You send the password plain,
+    // and the server compares it safely.
+
+    // ---------------------------------------------------------
+    // DASHBOARD LOADERS (KEPT EXACTLY THE SAME AS BEFORE)
+    // ---------------------------------------------------------
+
+    private void openPatientDashboard() {
         try {
-            MessageDigest md = MessageDigest.getInstance("SHA-256");
-            byte[] hash = md.digest(password.getBytes());
-            StringBuilder hexString = new StringBuilder();
-            for (byte b : hash) {
-                String hex = Integer.toHexString(0xff & b);
-                if (hex.length() == 1) hexString.append('0');
-                hexString.append(hex);
-            }
-            return hexString.toString();
-        } catch (NoSuchAlgorithmException e) {
-            throw new RuntimeException("Error hashing password", e);
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/PatientDashboard.fxml"));
+            Parent root = loader.load();
+            
+            // Note: If you need to pass data to the controller, do it here
+             PatientDashboardController patientController = loader.getController();
+            
+            Stage patientStage = new Stage();
+            patientStage.setTitle("MediCare - Patient Dashboard");
+            
+            Scene scene = new Scene(root, 1200, 800);
+            patientStage.setScene(scene);
+            
+            patientStage.setMinWidth(1000);
+            patientStage.setMinHeight(700);
+            patientStage.setMaximized(true); 
+            
+            Stage loginStage = (Stage) btnLogin.getScene().getWindow();
+            loginStage.close();
+            
+            patientStage.show();
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            lblStatus.setText("Error loading patient dashboard: " + e.getMessage());
+            System.out.println("Error details: " + e.getMessage());
         }
     }
 
-    // NEW METHOD: Properly opens the Patient Dashboard with correct sizing
-private void openPatientDashboard() {
-    try {
-        // Load the Patient Dashboard FXML - CORRECT PATH for your structure
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/PatientDashboard.fxml"));
-        Parent root = loader.load();
-        
-        // Get the controller
-        PatientDashboardController patientController = loader.getController();
-        
-        // Create a new stage for the patient dashboard
-        Stage patientStage = new Stage();
-        patientStage.setTitle("MediCare - Patient Dashboard");
-        
-        // Create scene with proper size
-        Scene scene = new Scene(root, 1200, 800);
-        patientStage.setScene(scene);
-        
-        // Set stage properties for proper sizing
-        patientStage.setMinWidth(1000);
-        patientStage.setMinHeight(700);
-        patientStage.setMaximized(true); // This makes it full screen
-        
-        // Close the current login stage
-        Stage loginStage = (Stage) btnLogin.getScene().getWindow();
-        loginStage.close();
-        
-        // Show the patient dashboard
-        patientStage.show();
-        
-    } catch (Exception e) {
-        e.printStackTrace();
-        lblStatus.setText("Error loading patient dashboard: " + e.getMessage());
-        
-        // Debug info
-        System.out.println("Error details: " + e.getMessage());
+    private void openDoctorDashboard() {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/DoctorDashboard.fxml"));
+            Parent root = loader.load();
+            
+             DoctorDashboardController doctorController = loader.getController();
+            
+            Stage doctorStage = new Stage();
+            doctorStage.setTitle("MediCare - Doctor Dashboard");
+            
+            Scene scene = new Scene(root, 1400, 800);
+            doctorStage.setScene(scene);
+            
+            doctorStage.setMinWidth(1200);
+            doctorStage.setMinHeight(700);
+            doctorStage.setMaximized(true); 
+            
+            Stage loginStage = (Stage) btnLogin.getScene().getWindow();
+            loginStage.close();
+            
+            doctorStage.show();
+            
+        } catch (Exception e) {
+            e.printStackTrace();
+            lblStatus.setText("Error loading doctor dashboard: " + e.getMessage());
+            System.out.println("Error details: " + e.getMessage());
+        }
     }
-}
-// NEW METHOD: Opens the Doctor Dashboard
-private void openDoctorDashboard() {
-    try {
-        // Load the Doctor Dashboard FXML
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/DoctorDashboard.fxml"));
-        Parent root = loader.load();
-        
-        // Get the controller
-        DoctorDashboardController doctorController = loader.getController();
-        
-        // Create a new stage for the doctor dashboard
-        Stage doctorStage = new Stage();
-        doctorStage.setTitle("MediCare - Doctor Dashboard");
-        
-        // Create scene with proper size
-        Scene scene = new Scene(root, 1400, 800);
-        doctorStage.setScene(scene);
-        
-        // Set stage properties for proper sizing
-        doctorStage.setMinWidth(1200);
-        doctorStage.setMinHeight(700);
-        doctorStage.setMaximized(true); // This makes it full screen
-        
-        // Close the current login stage
-        Stage loginStage = (Stage) btnLogin.getScene().getWindow();
-        loginStage.close();
-        
-        // Show the doctor dashboard
-        doctorStage.show();
-        
-    } catch (Exception e) {
-        e.printStackTrace();
-        lblStatus.setText("Error loading doctor dashboard: " + e.getMessage());
-        
-        // Debug info
-        System.out.println("Error details: " + e.getMessage());
-    }
-}
 }
